@@ -88,12 +88,14 @@
     .hero-media { position: absolute; inset: 0; }
     .hero-media img {
       position: absolute;
-      right: -4%;
-      top: 0;
-      height: 100%;
-      width: min(62%, 820px);
-      object-fit: cover;
-      object-position: 38% 45%;
+      right: 2%;
+      top: 50%;
+      transform: translateY(-50%);
+      height: min(88vh, 760px);
+      width: auto;
+      max-width: 55%;
+      object-fit: contain;
+      object-position: right center;
       filter: drop-shadow(0 30px 60px rgba(0,0,0,.55));
       will-change: transform;
     }
@@ -641,7 +643,15 @@
     @media (max-width: 760px) {
       .wrap { width: min(100% - 30px, var(--max)); }
       .hero { min-height: 96vh; align-items: flex-end; }
-      .hero-media img { width: 118%; height: 58%; top: -2%; right: -10%; object-position: 55% 35%; opacity: .85; }
+      .hero-media img {
+        height: 46vh;
+        width: auto;
+        max-width: 80%;
+        top: 6%;
+        right: -8%;
+        transform: none;
+        opacity: .9;
+      }
       .hero-veil {
         background: linear-gradient(0deg, #0b0d0c 14%, rgba(11,13,12,.93) 42%, rgba(11,13,12,.35) 78%, rgba(11,13,12,.55) 100%);
       }
@@ -690,7 +700,7 @@
   <main id="inicio">
     <section class="hero">
       <div class="hero-media">
-        <img id="heroImg" src="images/flor-seca-hero.png" alt="Flor de Antúrio seca sobre fundo escuro, símbolo do que é deixado sem cuidado">
+        <img id="heroImg" src="assets/flor-seca-hero.png" alt="Flor de Antúrio seca sobre fundo escuro, símbolo do que é deixado sem cuidado">
       </div>
       <div class="hero-veil"></div>
       <div class="wrap hero-content">
@@ -895,118 +905,118 @@
       </div>
     </section>
 
-    <section class="section problems" id="problemas">
-      <div class="wrap">
-        <div class="section-kicker rv">Os sete problemas</div>
-        <h2 class="rv" style="--d:.08s">Não são “contratempos”.<br>São feridas abertas.</h2>
-        <p class="intro rv" style="--d:.16s">Sete problemas que atingem o patrimônio, os serviços essenciais, a convivência e o bolso de cada condômino. Cada um com registro — e com um impacto que aparece na sua vida, não só no papel.</p>
+   <section class="section problems" id="problemas">
+  <div class="wrap">
+    <div class="section-kicker rv">Os sete problemas</div>
+    <h2 class="rv" style="--d:.08s">Não são “contratempos”.<br>São feridas abertas.</h2>
+    <p class="intro rv" style="--d:.16s">Sete problemas que atingem o patrimônio, os serviços essenciais, a convivência e o bolso de cada condômino. Cada um com registro — e com um impacto que aparece na sua vida, não só no papel.</p>
 
-        <div class="cards">
-          <article class="card rv">
-            <div class="photo">
-              <img src="images/foto-pintura.jpg" alt="Fachada de prédio residencial com pintura descascando e obra inacabada">
-              <div class="photo-tag">Problema 01 · obras</div>
-              <div class="photo-cost"><small>pagamentos identificados</small>R$ 416.951,20</div>
-            </div>
-            <div class="card-body">
-              <div class="number">PROBLEMA 01</div>
-              <h3>Pinturas contratadas e não concluídas</h3>
-              <p>A WM Perfurações foi contratada por <strong>R$ 511.680,00</strong> — há registro de R$ 70 mil de entrada e de falhas técnicas apontadas em relatório de engenharia. A ALPSERV foi contratada por <strong>R$ 591.718,20</strong> e recebeu <strong>R$ 346.951,20</strong>, conforme a AGO de 07/02/2026. A mesma ata registra o abandono da obra em setembro de 2025.</p>
-              <div class="impact"><strong>Impacto:</strong> R$ 416.951,20 pagos, serviços não concluídos e necessidade de apuração dos valores totais.</div>
-              <div class="solution">Resposta proposta: contratação criteriosa, fiscalização técnica e pagamentos por medição.</div>
-            </div>
-          </article>
-
-          <article class="card rv" style="--d:.08s">
-            <div class="photo">
-              <img src="images/foto-financeiro.jpg" alt="Cadeado quebrado sobre documentos bancários, alusão à fraude financeira">
-              <div class="photo-tag">Problema 02 · financeiro</div>
-              <div class="photo-cost"><small>movimentação em um único dia</small>R$ 363.840,00</div>
-            </div>
-            <div class="card-body">
-              <div class="number">PROBLEMA 02</div>
-              <h3>Golpe na conta bancária</h3>
-              <p>O Resumo Técnico informa movimentação fraudulenta de <strong>R$ 363.840,00</strong> em 01/06/2026. O documento informa restituição de R$ 10.016,78 e saldo pleiteado de R$ 353.823,22. Há divergências entre o resumo, o demonstrativo financeiro e o extrato bancário que precisam ser esclarecidas.</p>
-              <div class="impact"><strong>Impacto:</strong> recursos do condomínio e confiança nos controles financeiros.</div>
-              <div class="solution">Resposta proposta: dupla verificação bancária, credenciais individuais e acompanhamento financeiro.</div>
-            </div>
-          </article>
-
-          <article class="card rv">
-            <div class="photo">
-              <img src="images/foto-agua.jpg" alt="Torneira seca em sala técnica com bomba d'água danificada ao fundo">
-              <div class="photo-tag">Problema 03 · serviços</div>
-              <div class="photo-cost"><small>sem abastecimento nos blocos 1 a 6</small>+24 horas</div>
-            </div>
-            <div class="card-body">
-              <div class="number">PROBLEMA 03</div>
-              <h3>Interrupção no abastecimento de água</h3>
-              <p>O Comunicado 90, de 03/08/2026, informa que os blocos 1 ao 6 tiveram o abastecimento afetado e que as duas bombas da cisterna estavam danificadas. O comunicado registra a compra de uma bomba provisória. Pelo levantamento apresentado, a interrupção começou em 02/08 e durou mais de 24 horas.</p>
-              <div class="impact"><strong>Impacto:</strong> um serviço essencial para as famílias foi interrompido.</div>
-              <div class="solution">Resposta proposta: estoque estratégico de peças, bomba reserva, prestador parceiro e manutenção preventiva.</div>
-            </div>
-          </article>
-
-          <article class="card rv" style="--d:.08s">
-            <div class="photo">
-              <img src="images/foto-muro.jpg" alt="Muro de divisa do condomínio desabado com tapume de compensado e cerca elétrica provisória">
-              <div class="photo-tag">Problema 04 · patrimônio</div>
-              <div class="photo-cost"><small>em solução provisória desde 17/02/2024</small>+2 anos</div>
-            </div>
-            <div class="card-body">
-              <div class="number">PROBLEMA 04</div>
-              <h3>Muro danificado e solução provisória</h3>
-              <p>A AGE de 17/02/2024 registra a queda do muro e a instalação provisória de tapumes e cerca elétrica. A reconstrução não foi aprovada na AGO de 28/03/2024. Na AGO de 07/02/2026, o processo contra a construtora ainda aguardava citação, conforme o levantamento documental apresentado.</p>
-              <div class="impact"><strong>Impacto:</strong> segurança, proteção e conservação do patrimônio.</div>
-              <div class="solution">Resposta proposta: diagnóstico técnico, orçamento, planejamento e fiscalização da recuperação.</div>
-            </div>
-          </article>
-
-          <article class="card rv">
-            <div class="photo">
-              <img src="images/foto-piscina.jpg" alt="Piscina infantil vazia e interditada em área de lazer do condomínio">
-              <div class="photo-tag">Problema 05 · lazer</div>
-              <div class="photo-cost"><small>primeira interdição: 25/04/2025 → 02/06/2026</small>403 dias</div>
-            </div>
-            <div class="card-body">
-              <div class="number">PROBLEMA 05</div>
-              <h3>Piscina infantil com longos períodos de interdição</h3>
-              <p>O primeiro comunicado de interdição citado é de 25/04/2025. A liberação foi informada em 02/06/2026 — cerca de 403 dias depois. Em 19/08/2026, o Comunicado 102 informou nova interdição por problema na bomba, sem data de retorno identificada nos documentos apresentados.</p>
-              <div class="impact"><strong>Impacto:</strong> perda de acesso a uma área de lazer e convivência das famílias.</div>
-              <div class="solution">Resposta proposta: manutenção preventiva, diagnóstico técnico e planejamento de recuperação.</div>
-            </div>
-          </article>
-
-          <article class="card rv" style="--d:.08s">
-            <div class="photo">
-              <img src="images/foto-lixo.jpg" alt="Lixo acumulado fora do depósito de lixo em área comum do condomínio">
-              <div class="photo-tag">Problema 06 · convivência</div>
-              <div class="photo-cost"><small>higiene, imagem e convivência</small>Todo dia</div>
-            </div>
-            <div class="card-body">
-              <div class="number">PROBLEMA 06</div>
-              <h3>Lixo descartado fora da lixeira</h3>
-              <p>O descarte inadequado prejudica a higiene, a conservação e a aparência das áreas comuns. As fotografias desta página devem mostrar registros reais, com contexto e sem expor moradores.</p>
-              <div class="impact"><strong>Impacto:</strong> limpeza, saúde ambiental, convivência e imagem do condomínio.</div>
-              <div class="solution">Resposta proposta: rotina de limpeza monitorada, comunicação e participação dos moradores por QR Code.</div>
-            </div>
-          </article>
-
-          <article class="card rv">
-            <div class="card-doc">
-              <div class="stamp">Direito removido</div>
-            </div>
-            <div class="card-body">
-              <div class="number">PROBLEMA 07</div>
-              <h3>Retirada do desconto de pontualidade</h3>
-              <p>Segundo o levantamento apresentado, uma assembleia que tratou do orçamento deliberou pela retirada do desconto concedido aos condôminos adimplentes. A data exata, o teor da deliberação e o impacto financeiro por unidade precisam ser conferidos na ata antes da publicação definitiva.</p>
-              <div class="impact"><strong>Impacto:</strong> possível aumento do valor efetivamente pago por quem mantém suas obrigações em dia.</div>
-              <div class="solution">Resposta proposta: transparência financeira e revisão da política de cobrança, respeitando a convenção e as deliberações válidas.</div>
-            </div>
-          </article>
+    <div class="cards">
+      <article class="card rv">
+        <div class="photo">
+          <img src="assets/foto-pintura.jpg" alt="Fachada de prédio residencial com pintura descascando e obra inacabada">
+          <div class="photo-tag">Problema 01 · obras</div>
+          <div class="photo-cost"><small>pagamentos identificados</small>R$ 416.951,20</div>
         </div>
-      </div>
-    </section>
+        <div class="card-body">
+          <div class="number">PROBLEMA 01</div>
+          <h3>Pinturas contratadas e não concluídas</h3>
+          <p>A WM Perfurações foi contratada por <strong>R$ 511.680,00</strong> — há registro de R$ 70 mil de entrada e de falhas técnicas apontadas em relatório de engenharia. A ALPSERV foi contratada por <strong>R$ 591.718,20</strong> e recebeu <strong>R$ 346.951,20</strong>, conforme a AGO de 07/02/2026. A mesma ata registra o abandono da obra em setembro de 2025.</p>
+          <div class="impact"><strong>Impacto:</strong> R$ 416.951,20 pagos, serviços não concluídos e necessidade de apuração dos valores totais.</div>
+          <div class="solution">Resposta proposta: contratação criteriosa, fiscalização técnica e pagamentos por medição.</div>
+        </div>
+      </article>
+
+      <article class="card rv" style="--d:.08s">
+        <div class="photo">
+          <img src="assets/foto-financeiro.jpg" alt="Cadeado quebrado sobre documentos bancários, alusão à fraude financeira">
+          <div class="photo-tag">Problema 02 · financeiro</div>
+          <div class="photo-cost"><small>movimentação em um único dia</small>R$ 363.840,00</div>
+        </div>
+        <div class="card-body">
+          <div class="number">PROBLEMA 02</div>
+          <h3>Golpe na conta bancária</h3>
+          <p>O Resumo Técnico informa movimentação fraudulenta de <strong>R$ 363.840,00</strong> em 01/06/2026. O documento informa restituição de R$ 10.016,78 e saldo pleiteado de R$ 353.823,22. Há divergências entre o resumo, o demonstrativo financeiro e o extrato bancário que precisam ser esclarecidas.</p>
+          <div class="impact"><strong>Impacto:</strong> recursos do condomínio e confiança nos controles financeiros.</div>
+          <div class="solution">Resposta proposta: dupla verificação bancária, credenciais individuais e acompanhamento financeiro.</div>
+        </div>
+      </article>
+
+      <article class="card rv">
+        <div class="photo">
+          <img src="assets/foto-agua.jpg" alt="Torneira seca em sala técnica com bomba d'água danificada ao fundo">
+          <div class="photo-tag">Problema 03 · serviços</div>
+          <div class="photo-cost"><small>sem abastecimento nos blocos 1 a 6</small>+24 horas</div>
+        </div>
+        <div class="card-body">
+          <div class="number">PROBLEMA 03</div>
+          <h3>Interrupção no abastecimento de água</h3>
+          <p>O Comunicado 90, de 03/08/2026, informa que os blocos 1 ao 6 tiveram o abastecimento afetado e que as duas bombas da cisterna estavam danificadas. O comunicado registra a compra de uma bomba provisória. Pelo levantamento apresentado, a interrupção começou em 02/08 e durou mais de 24 horas.</p>
+          <div class="impact"><strong>Impacto:</strong> um serviço essencial para as famílias foi interrompido.</div>
+          <div class="solution">Resposta proposta: estoque estratégico de peças, bomba reserva, prestador parceiro e manutenção preventiva.</div>
+        </div>
+      </article>
+
+      <article class="card rv" style="--d:.08s">
+        <div class="photo">
+          <img src="assets/foto-muro.jpg" alt="Muro de divisa do condomínio desabado com tapume de compensado e cerca elétrica provisória">
+          <div class="photo-tag">Problema 04 · patrimônio</div>
+          <div class="photo-cost"><small>em solução provisória desde 17/02/2024</small>+2 anos</div>
+        </div>
+        <div class="card-body">
+          <div class="number">PROBLEMA 04</div>
+          <h3>Muro danificado e solução provisória</h3>
+          <p>A AGE de 17/02/2024 registra a queda do muro e a instalação provisória de tapumes e cerca elétrica. A reconstrução não foi aprovada na AGO de 28/03/2024. Na AGO de 07/02/2026, o processo contra a construtora ainda aguardava citação, conforme o levantamento documental apresentado.</p>
+          <div class="impact"><strong>Impacto:</strong> segurança, proteção e conservação do patrimônio.</div>
+          <div class="solution">Resposta proposta: diagnóstico técnico, orçamento, planejamento e fiscalização da recuperação.</div>
+        </div>
+      </article>
+
+      <article class="card rv">
+        <div class="photo">
+          <img src="assets/foto-piscina.jpg" alt="Piscina infantil vazia e interditada em área de lazer do condomínio">
+          <div class="photo-tag">Problema 05 · lazer</div>
+          <div class="photo-cost"><small>primeira interdição: 25/04/2025 → 02/06/2026</small>403 dias</div>
+        </div>
+        <div class="card-body">
+          <div class="number">PROBLEMA 05</div>
+          <h3>Piscina infantil com longos períodos de interdição</h3>
+          <p>O primeiro comunicado de interdição citado é de 25/04/2025. A liberação foi informada em 02/06/2026 — cerca de 403 dias depois. Em 19/08/2026, o Comunicado 102 informou nova interdição por problema na bomba, sem data de retorno identificada nos documentos apresentados.</p>
+          <div class="impact"><strong>Impacto:</strong> perda de acesso a uma área de lazer e convivência das famílias.</div>
+          <div class="solution">Resposta proposta: manutenção preventiva, diagnóstico técnico e planejamento de recuperação.</div>
+        </div>
+      </article>
+
+      <article class="card rv" style="--d:.08s">
+        <div class="photo">
+          <img src="assets/foto-lixo.jpg" alt="Lixo acumulado fora do depósito de lixo em área comum do condomínio">
+          <div class="photo-tag">Problema 06 · convivência</div>
+          <div class="photo-cost"><small>higiene, imagem e convivência</small>Todo dia</div>
+        </div>
+        <div class="card-body">
+          <div class="number">PROBLEMA 06</div>
+          <h3>Lixo descartado fora da lixeira</h3>
+          <p>O descarte inadequado prejudica a higiene, a conservação e a aparência das áreas comuns. As fotografias desta página devem mostrar registros reais, com contexto e sem expor moradores.</p>
+          <div class="impact"><strong>Impacto:</strong> limpeza, saúde ambiental, convivência e imagem do condomínio.</div>
+          <div class="solution">Resposta proposta: rotina de limpeza monitorada, comunicação e participação dos moradores por QR Code.</div>
+        </div>
+      </article>
+
+      <article class="card rv">
+        <div class="card-doc">
+          <div class="stamp">Direito removido</div>
+        </div>
+        <div class="card-body">
+          <div class="number">PROBLEMA 07</div>
+          <h3>Retirada do desconto de pontualidade</h3>
+          <p>Segundo o levantamento apresentado, uma assembleia que tratou do orçamento deliberou pela retirada do desconto concedido aos condôminos adimplentes. A data exata, o teor da deliberação e o impacto financeiro por unidade precisam ser conferidos na ata antes da publicação definitiva.</p>
+          <div class="impact"><strong>Impacto:</strong> possível aumento do valor efetivamente pago por quem mantém suas obrigações em dia.</div>
+          <div class="solution">Resposta proposta: transparência financeira e revisão da política de cobrança, respeitando a convenção e as deliberações válidas.</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
     <section class="section" id="extrato">
       <div class="wrap">
