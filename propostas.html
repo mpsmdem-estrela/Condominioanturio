@@ -167,7 +167,7 @@
       box-shadow: var(--shadow-lg);
       animation: floaty 8s ease-in-out infinite;
     }
-    .hero-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 45%; }
+    .hero-frame img { width: 100%; height: 100%; object-fit: contain; padding: 8%; }
     .hero-ring {
       position: absolute; inset: 2% 0 2% 4%;
       border: 2px dashed rgba(11,166,152,.4);
@@ -771,10 +771,9 @@
         </div>
 
         <div class="hero-visual">
-          <div class="hero-ring two" aria-hidden="true"></div>
           <div class="hero-ring" aria-hidden="true"></div>
           <div class="hero-frame">
-            <img id="heroImg" src="images/flor-viva-hero.png" alt="Flor de Antúrio viva e vibrante, símbolo de um condomínio que volta a florescer">
+            <img id="heroImg" src="assets/Flor.png" alt="Flor de Antúrio, símbolo de um condomínio que volta a florescer">
           </div>
           <div class="float-chip fc1">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z" stroke="#0BA698" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -1310,7 +1309,7 @@
     </div>
   </footer>
 
-  <a class="floating" href="index.html" aria-label="Ver os problemas">← Ver os problemas</a>
+  <a class="floating" href="comprovacao.html" aria-label="Conhecer candidato">→ Conhecer candidato</a>
 
   <script>
     (function () {
