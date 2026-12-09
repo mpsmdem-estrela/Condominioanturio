@@ -60,9 +60,16 @@
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
     .brand-mark {
       width: 44px; height: 44px; border-radius: 12px;
-      background: linear-gradient(150deg, #241a13, #120c09);
-      border: 1px solid rgba(213,174,120,.35);
+      background: #FFFFFF;
+      border: 2px solid #B9D4F5;
       display: grid; place-items: center;
+      overflow: hidden;
+    }
+    .brand-mark img {
+      width: 100%; height: 100%;
+      object-fit: contain;
+      padding: 5px;
+      display: block;
     }
     .brand strong { display: block; font-size: 13px; letter-spacing: .14em; font-weight: 800; }
     .brand span { display: block; color: var(--muted); font-size: 11px; letter-spacing: .12em; }
@@ -675,6 +682,16 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .rv { opacity: 1; transform: none; }
+      
+      /* Libera o letreiro vermelho (ticker) e as setas animadas no celular */
+      .ticker-track { 
+        animation-duration: 36s !important; 
+        animation-iteration-count: infinite !important; 
+      }
+      .hero-scroll span {
+        animation-duration: 1.8s !important;
+        animation-iteration-count: infinite !important;
+      }
     }
   </style>
 </head>
@@ -685,10 +702,7 @@
     <div class="wrap topbar-inner">
       <a class="brand" href="#inicio" aria-label="Jardim Paradiso Antúrio - início">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M12 21c0-5 3-8 7.5-9C16 8 14 5 12 2c-2 3-4 6-7.5 7 4.5 1 7.5 4 7.5 9Z" stroke="#d5ae78" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="M12 21V9" stroke="#e2483a" stroke-width="1.5"/>
-          </svg>
+          <img src="assets/Flor.png" alt="">
         </span>
         <div>
           <strong>JARDIM PARADISO ANTÚRIO</strong>
