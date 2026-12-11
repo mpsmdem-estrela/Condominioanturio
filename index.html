@@ -1,1211 +1,650 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+<script>document.documentElement.classList.add("js")</script>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Quanto mais você está disposto a perder? Quatro anos de problemas do Condomínio Jardim Paradiso Antúrio: obras abandonadas, água parada, muro caído, golpe na conta e R$ 780.791,20 em valores envolvidos.">
-  <meta name="theme-color" content="#0b0d0c">
-  <title>Quanto mais você está disposto a perder? | Jardim Paradiso Antúrio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0b0d0c;
-      --bg2: #101312;
-      --panel: #15100d;
-      --panel2: #1c1512;
-      --text: #f4f1ea;
-      --muted: #a8a49b;
-      --gold: #d5ae78;
-      --gold-soft: #e7c99f;
-      --red: #e2483a;
-      --red-deep: #b3271c;
-      --line: rgba(255,255,255,.12);
-      --max: 1140px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: Archivo, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.62;
-      overflow-x: hidden;
-    }
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      pointer-events: none;
-      opacity: .055;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-    a { color: inherit; }
-    img { max-width: 100%; }
-    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
-    .progress {
-      position: fixed;
-      top: 0; left: 0;
-      height: 3px;
-      width: 0;
-      background: linear-gradient(90deg, var(--red-deep), var(--red), var(--gold));
-      z-index: 100;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quanto mais você está disposto a perder? | Jardim Paradiso Antúrio</title>
+<meta name="description" content="Obras pagas e não concluídas, muro provisório desde 2023, piscina infantil interditada por 403 dias. Fatos registrados em atas e comunicados oficiais do condomínio, com a fonte citada em cada item.">
+<meta property="og:title" content="Quanto mais você está disposto a perder? | Jardim Paradiso Antúrio">
+<meta property="og:description" content="R$ 416.951,20 pagos a duas empresas de pintura cujas obras não foram concluídas. Cada fato desta página cita a ata ou o comunicado de onde veio.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mpsmdem-estrela.github.io/Condominioanturio/">
+<meta property="og:image" content="https://mpsmdem-estrela.github.io/Condominioanturio/assets/flor-seca-hero.png">
+<style>
+:root{--bg:#0a0c08;--bg2:#11140d;--card:#171b12;--card2:#1d2216;--line:#2e3626;--txt:#f4f1e6;--muted:#bcc3ab;--amber:#f0b35e;--ember:#e2703a;--red:#d94f3d;--green:#a8c686;--radius:20px;--shadow:0 30px 70px rgba(0,0,0,.5)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.62;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--amber);color:#1a1409}
+img{max-width:100%;display:block}
+a{color:var(--amber)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+#progresso{position:fixed;top:0;left:0;height:4px;width:0;z-index:80;background:linear-gradient(90deg,var(--red),var(--ember),var(--amber));box-shadow:0 0 14px rgba(240,179,94,.8)}
+nav{position:sticky;top:0;z-index:70;background:rgba(10,12,8,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(240,179,94,.16)}
+nav .wrap{display:flex;gap:8px;align-items:center;padding:12px 20px;flex-wrap:wrap}
+.brand{font-weight:800;margin-right:auto;font-size:.95rem;letter-spacing:.02em;display:flex;align-items:center;gap:9px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 0 rgba(240,179,94,.7);animation:ping 2.4s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 11px rgba(240,179,94,0)}100%{box-shadow:0 0 0 0 rgba(240,179,94,0)}}
+.pill{color:var(--txt);text-decoration:none;padding:8px 15px;border:1px solid var(--line);border-radius:999px;font-size:.9rem;transition:.3s;background:rgba(255,255,255,.02)}
+.pill:hover{transform:translateY(-2px);border-color:var(--amber)}
+.pill[aria-current="page"]{background:linear-gradient(120deg,var(--amber),var(--ember));color:#1a1409;border-color:transparent;font-weight:800}
+/* ---------- HERO cinematográfico ---------- */
+.hero{position:relative;overflow:hidden;padding:78px 0 0;background:radial-gradient(1000px 560px at 88% -8%,rgba(226,112,58,.28),transparent 62%),radial-gradient(760px 480px at -10% 30%,rgba(168,198,134,.12),transparent 60%),linear-gradient(180deg,#141109,var(--bg) 72%)}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000 30%,transparent 85%);pointer-events:none}
+#petalas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:40px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.2em;font-size:.76rem;color:var(--amber);font-weight:800;margin-bottom:18px}
+.kicker::before{content:"";width:34px;height:2px;background:linear-gradient(90deg,var(--red),var(--amber));animation:esticar 1.6s .3s both}
+@keyframes esticar{from{width:0}to{width:34px}}
+h1{font-size:clamp(2.6rem,7.4vw,4.7rem);line-height:1.04;font-weight:900;letter-spacing:-.02em}
+h1 .w{display:inline-block}
+html.js h1 .w{opacity:0;transform:translateY(46px) rotate(2deg);filter:blur(8px);animation:palavra .95s cubic-bezier(.16,.8,.24,1) forwards;animation-delay:calc(.15s + var(--i)*.11s)}
+@keyframes palavra{to{opacity:1;transform:none;filter:none}}
+h1 .hl{background:linear-gradient(95deg,var(--amber),var(--ember),var(--red),var(--amber));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fluxo 5s linear infinite}
+@keyframes fluxo{to{background-position:220% 0}}
+.lead{margin-top:22px;font-size:clamp(1.03rem,2.6vw,1.22rem);color:var(--muted);max-width:42em}
+.lead strong{color:var(--txt)}
+.method{margin-top:26px;border-left:3px solid var(--amber);padding:12px 18px;background:linear-gradient(90deg,rgba(240,179,94,.13),rgba(240,179,94,.02));border-radius:0 14px 14px 0;max-width:44em}
+html.js .anim{opacity:0;animation:subir 1s cubic-bezier(.16,.8,.24,1) forwards;animation-delay:var(--d,0s)}
+@keyframes subir{from{opacity:0;transform:translateY(38px)}to{opacity:1;transform:none}}
+.hero-flor{position:relative;justify-self:center;width:min(470px,90vw);will-change:transform}
+.hero-flor .halo{position:absolute;inset:-14% -10%;background:radial-gradient(circle at 50% 42%,rgba(240,179,94,.42),rgba(226,112,58,.16) 45%,transparent 68%);filter:blur(14px);animation:brilho 6s ease-in-out infinite alternate}
+.hero-flor .anel{position:absolute;inset:-4%;border:1px dashed rgba(240,179,94,.4);border-radius:38% 62% 55% 45%/48% 42% 58% 52%;animation:girar 46s linear infinite}
+.hero-flor .anel2{inset:2%;border-color:rgba(168,198,134,.3);animation-direction:reverse;animation-duration:64s}
+@keyframes girar{to{transform:rotate(360deg)}}
+@keyframes brilho{from{opacity:.55;transform:scale(.95)}to{opacity:1;transform:scale(1.06)}}
+.hero-flor img{position:relative;width:100%;aspect-ratio:1/1.1;object-fit:cover;border-radius:38% 62% 55% 45%/46% 44% 56% 54%;border:1px solid rgba(240,179,94,.35);box-shadow:var(--shadow);animation:flutuar 7.5s ease-in-out infinite;background:radial-gradient(circle at 40% 35%,#4a3a28,#191510)}
+@keyframes flutuar{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-16px) rotate(.8deg)}}
+.chip{position:absolute;z-index:3;background:rgba(16,18,12,.86);backdrop-filter:blur(8px);border:1px solid rgba(240,179,94,.4);border-radius:14px;padding:9px 14px;font-size:.86rem;font-weight:700;box-shadow:0 16px 36px rgba(0,0,0,.45);animation:flutuar 6s ease-in-out infinite}
+.chip small{display:block;color:var(--muted);font-weight:500;font-size:.74rem}
+.chip.c1{top:6%;left:-7%}
+.chip.c2{bottom:9%;right:-5%;animation-delay:1.4s}
+.chip.c3{bottom:-4%;left:4%;animation-delay:2.6s}
+.chip b{color:var(--amber)}
+.rolar{display:inline-flex;flex-direction:column;align-items:center;gap:1px;margin-top:32px;color:var(--muted);text-decoration:none;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
+.rolar .seta{font-size:1.35rem;color:var(--amber);animation:pulsar 1.8s ease-in-out infinite}
+@keyframes pulsar{0%,100%{transform:translateY(0);opacity:.95}50%{transform:translateY(10px);opacity:.4}}
+/* ---------- Ticker / letreiro ---------- */
+.ticker{margin-top:58px;border-top:1px solid rgba(240,179,94,.3);border-bottom:1px solid rgba(240,179,94,.3);background:linear-gradient(90deg,rgba(217,79,61,.16),rgba(240,179,94,.1),rgba(217,79,61,.16));overflow:hidden;position:relative;z-index:2}
+.ticker .trilho{display:flex;width:max-content;animation:letreiro 38s linear infinite;padding:13px 0}
+.ticker:hover .trilho{animation-play-state:paused}
+.ticker span{white-space:nowrap;padding:0 14px;font-weight:700;font-size:.98rem}
+.ticker b{color:var(--amber)}
+.ticker .sep{color:var(--ember)}
+@keyframes letreiro{to{transform:translateX(-50%)}}
+.ticker.rev .trilho{animation-direction:reverse}
+/* ---------- Stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:38px 0 6px}
+.stat{position:relative;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:22px;overflow:hidden;transition:.4s}
+.stat::before{content:"";position:absolute;inset:0;background:radial-gradient(320px 160px at var(--mx,50%) var(--my,0%),rgba(240,179,94,.18),transparent 65%);opacity:0;transition:.4s}
+.stat:hover{transform:translateY(-6px);border-color:rgba(240,179,94,.55);box-shadow:0 22px 44px rgba(0,0,0,.4)}
+.stat:hover::before{opacity:1}
+.stat b{display:block;font-size:clamp(1.5rem,3.4vw,1.95rem);color:var(--amber);line-height:1.12;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.92rem}
+.pousou{animation:pouso .55s cubic-bezier(.2,2.2,.4,1)}
+@keyframes pouso{0%{transform:scale(1.06)}35%{transform:scale(.985) translateY(2px)}60%{transform:scale(1.015)}100%{transform:none}}
+/* ---------- Seções ---------- */
+section{padding:66px 0 10px;position:relative}
+h2{font-size:clamp(1.7rem,4.8vw,2.5rem);line-height:1.14;font-weight:900;letter-spacing:-.01em;margin-bottom:12px}
+h2 .hl{color:var(--amber)}
+.sub{color:var(--muted);max-width:46em;margin-bottom:30px;font-size:1.04rem}
+.fonte{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:.85rem;color:var(--green);border:1px solid #3d4d31;background:rgba(168,198,134,.09);padding:4px 12px;border-radius:999px}
+.fonte::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+/* reveal variantes */
+html.js .reveal{opacity:0;transition:opacity .9s ease,transform .9s cubic-bezier(.16,.8,.24,1),filter .9s ease;transition-delay:var(--d,0s)}
+html.js .reveal[data-r="up"]{transform:translateY(44px)}
+html.js .reveal[data-r="left"]{transform:translateX(-52px)}
+html.js .reveal[data-r="right"]{transform:translateX(52px)}
+html.js .reveal[data-r="zoom"]{transform:scale(.9);filter:blur(6px)}
+html.js .reveal.visible{opacity:1;transform:none;filter:none}
+/* ---------- Número de capa + gráficos ---------- */
+.big{position:relative;background:linear-gradient(155deg,#2a1d0e,#171a11 58%);border:1px solid #5a4223;border-radius:26px;padding:38px 30px;overflow:hidden;box-shadow:var(--shadow)}
+.big::before{content:"";position:absolute;inset:-40% -10% auto;height:70%;background:radial-gradient(closest-side,rgba(240,179,94,.24),transparent);pointer-events:none}
+.big .rotulo{text-transform:uppercase;letter-spacing:.2em;font-size:.76rem;color:var(--amber);font-weight:800}
+.big .valor{font-size:clamp(2.7rem,10vw,5.2rem);font-weight:900;line-height:1.02;letter-spacing:-.025em;font-variant-numeric:tabular-nums;background:linear-gradient(95deg,#ffe1ae,var(--amber) 45%,var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent;margin:8px 0 4px}
+.big .desc{font-size:1.08rem;max-width:42em;color:#e8e2cf}
+.ressalva{margin-top:20px;background:rgba(244,241,230,.06);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:14px;padding:16px 18px}
+.ressalva strong{color:var(--green)}
+.graficos{display:grid;grid-template-columns:1.35fr .85fr;gap:18px;margin-top:24px}
+.graf{background:rgba(10,12,8,.45);border:1px solid var(--line);border-radius:18px;padding:22px}
+.graf h3{font-size:1rem;margin-bottom:16px}
+.graf h3 small{display:block;color:var(--muted);font-weight:500;font-size:.85rem;margin-top:2px}
+.linha-barra{margin-bottom:18px}
+.linha-barra .cab{display:flex;justify-content:space-between;gap:12px;font-size:.92rem;margin-bottom:7px;flex-wrap:wrap}
+.linha-barra .cab b{color:var(--amber);font-variant-numeric:tabular-nums}
+.trilho-barra{height:20px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;position:relative}
+.trilho-barra i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--ember),var(--amber));position:relative;transition:width 1.8s cubic-bezier(.16,.8,.24,1)}
+.trilho-barra i::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.22) 0 10px,transparent 10px 22px);animation:listras 1.1s linear infinite}
+@keyframes listras{to{background-position:31px 0}}
+.trilho-barra.fundo i{background:linear-gradient(90deg,#5a6350,#8b9678)}
+.legenda{color:var(--muted);font-size:.88rem}
+.donut-wrap{display:flex;align-items:center;gap:18px}
+.donut{width:132px;height:132px;flex:none;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:15}
+.donut .fundo-c{stroke:rgba(255,255,255,.09)}
+.donut .arco{stroke:url(#gradDonut);stroke-linecap:round;stroke-dasharray:339.3;stroke-dashoffset:339.3;transition:stroke-dashoffset 2s cubic-bezier(.16,.8,.24,1)}
+.donut-num{font-size:2rem;font-weight:900;color:var(--amber);line-height:1;font-variant-numeric:tabular-nums}
+/* piscina segmentos */
+.segmentos{display:flex;height:34px;border-radius:12px;overflow:hidden;margin:12px 0 10px;border:1px solid var(--line)}
+.segmentos div{width:0;transition:width 1.7s cubic-bezier(.16,.8,.24,1);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;white-space:nowrap;overflow:hidden}
+.seg-inter{background:linear-gradient(90deg,var(--red),var(--ember));color:#fff}
+.seg-ok{background:linear-gradient(90deg,#6f9a52,var(--green));color:#10150b}
+.seg-nova{flex:1;background:repeating-linear-gradient(115deg,rgba(217,79,61,.55) 0 10px,rgba(217,79,61,.25) 10px 20px);color:#ffd9d2;animation:listras 1.2s linear infinite}
+/* votação */
+.voto{display:grid;grid-template-columns:110px 1fr 52px;align-items:center;gap:12px;margin-bottom:12px;font-size:.94rem}
+.voto .trilho-barra{height:26px}
+.voto b{text-align:right;font-variant-numeric:tabular-nums;color:var(--amber)}
+/* ---------- Timeline ---------- */
+.timeline{position:relative;margin-left:10px;padding-left:34px;display:grid;gap:8px}
+.timeline::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:3px;background:rgba(255,255,255,.09)}
+.timeline::after{content:"";position:absolute;left:0;top:6px;width:3px;height:var(--fill,0%);max-height:calc(100% - 12px);border-radius:3px;background:linear-gradient(180deg,var(--amber),var(--ember),var(--red));box-shadow:0 0 12px rgba(240,179,94,.55);transition:height .25s linear}
+.event{position:relative;padding:16px 18px;border-radius:16px;transition:.4s}
+.event:hover{background:rgba(255,255,255,.035);transform:translateX(6px)}
+.event::before{content:"";position:absolute;left:-41px;top:24px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--ember);transition:.45s;z-index:1}
+.event.visible::before{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 7px rgba(240,179,94,.16),0 0 18px rgba(240,179,94,.7);transform:scale(1.18)}
+.event time{color:var(--amber);font-weight:800;font-size:.9rem;text-transform:uppercase;letter-spacing:.07em}
+.event h3{font-size:1.16rem;margin:3px 0 4px}
+.event p{color:var(--muted);max-width:46em}
+/* ---------- Cartões de problema ---------- */
+.cards{display:grid;gap:26px}
+.card{position:relative;background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:box-shadow .45s,border-color .45s;transform-style:preserve-3d;will-change:transform}
+.card:hover{border-color:rgba(240,179,94,.5);box-shadow:0 30px 64px rgba(0,0,0,.5)}
+.card .num{position:absolute;top:14px;right:20px;font-size:4.6rem;font-weight:900;color:rgba(244,241,230,.07);line-height:1;z-index:1;pointer-events:none}
+.foto{position:relative;height:250px;overflow:hidden;background:linear-gradient(140deg,#2b241a,#14170f)}
+.foto img{width:100%;height:100%;object-fit:cover;animation:kenburns 18s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1.02) translateX(0)}to{transform:scale(1.16) translateX(-2.5%)}}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(10,12,8,.88))}
+.foto figcaption{position:absolute;left:22px;bottom:14px;z-index:2;font-size:.8rem;color:#d8dcc9}
+.icone{position:absolute;left:22px;top:18px;z-index:2;width:54px;height:54px;border-radius:16px;background:rgba(10,12,8,.72);backdrop-filter:blur(8px);border:1px solid rgba(240,179,94,.45);display:grid;place-items:center}
+.icone svg{width:30px;height:30px;fill:none;stroke:var(--amber);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icone svg *{stroke-dasharray:90;stroke-dashoffset:90}
+.visible .icone svg *, .card.visible .icone svg *{animation:desenhar 1.6s .25s ease forwards}
+@keyframes desenhar{to{stroke-dashoffset:0}}
+.card .body{padding:26px;position:relative;z-index:1}
+.tag{display:inline-block;text-transform:uppercase;letter-spacing:.15em;font-size:.74rem;color:#ffb59d;font-weight:800;background:rgba(217,79,61,.14);border:1px solid rgba(217,79,61,.35);padding:4px 11px;border-radius:999px}
+.card h3{font-size:clamp(1.35rem,3.4vw,1.7rem);margin:12px 0 10px;line-height:1.22}
+.card p{color:var(--muted);margin-bottom:12px;max-width:48em}
+.card p strong{color:var(--txt)}
+.destaque{font-size:1.5em;font-weight:900;color:var(--amber);font-variant-numeric:tabular-nums}
+.opiniao{background:linear-gradient(120deg,rgba(240,179,94,.12),rgba(240,179,94,.03));border:1px solid #5a4223;border-radius:14px;padding:16px 18px;margin-top:16px}
+.opiniao .rotulo{font-size:.76rem;text-transform:uppercase;letter-spacing:.15em;color:var(--amber);font-weight:800}
+.pergunta{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);font-size:1.06rem;font-style:italic;color:#f0ead6}
+.pergunta::before{content:"“";color:var(--ember);font-size:1.5em;line-height:0;vertical-align:-.3em;margin-right:2px}
+/* ---------- Fecho ---------- */
+.fecho{position:relative;overflow:hidden;text-align:center;background:radial-gradient(700px 380px at 50% -10%,rgba(240,179,94,.24),transparent 65%),linear-gradient(165deg,#20180d,#12140d);border:1px solid #5a4223;border-radius:28px;padding:58px 28px;margin:66px 0;box-shadow:var(--shadow)}
+.fecho h2{font-size:clamp(2rem,6vw,3.4rem)}
+.fecho p{color:var(--muted);max-width:40em;margin:0 auto}
+.cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+.btn{position:relative;display:inline-block;text-decoration:none;font-weight:800;padding:15px 28px;border-radius:999px;background:linear-gradient(120deg,var(--amber),var(--ember));color:#1a1409;overflow:hidden;transition:.35s;box-shadow:0 14px 34px rgba(226,112,58,.32)}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-22deg);animation:varrer 3.4s ease-in-out infinite}
+@keyframes varrer{0%,55%{left:-80%}85%,100%{left:130%}}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line);box-shadow:none}
+footer{border-top:1px solid var(--line);padding:36px 0 50px;color:var(--muted);font-size:.93rem;background:#080a06}
+footer p{margin-bottom:9px;max-width:52em}
+@media(max-width:860px){
+  .hero{padding-top:46px}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-flor{order:-1;width:min(350px,88vw)}
+  .chip.c1{left:0}.chip.c2{right:0}
+  .graficos{grid-template-columns:1fr}
+  .foto{height:205px}
+  .card .num{font-size:3.4rem}
+  .voto{grid-template-columns:86px 1fr 44px}
+}
 
-    .topbar { padding: 16px 0; border-bottom: 1px solid var(--line); background: rgba(11,13,12,.86); backdrop-filter: blur(8px); position: relative; z-index: 20; }
-    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-    .brand-mark {
-      width: 44px; height: 44px; border-radius: 12px;
-      background: #FFFFFF;
-      border: 2px solid #B9D4F5;
-      display: grid; place-items: center;
-      overflow: hidden;
-    }
-    .brand-mark img {
-      width: 100%; height: 100%;
-      object-fit: contain;
-      padding: 5px;
-      display: block;
-    }
-    .brand strong { display: block; font-size: 13px; letter-spacing: .14em; font-weight: 800; }
-    .brand span { display: block; color: var(--muted); font-size: 11px; letter-spacing: .12em; }
-    .nav-note {
-      color: var(--gold);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      border: 1px solid rgba(213,174,120,.4);
-      border-radius: 999px;
-      padding: 8px 14px;
-    }
-
-    .hero {
-      position: relative;
-      min-height: 92vh;
-      min-height: 92svh;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-    }
-    .hero-media { position: absolute; inset: 0; }
-    .hero-media img {
-      position: absolute;
-      right: 2%;
-      top: 50%;
-      transform: translateY(-50%);
-      height: min(88vh, 760px);
-      width: auto;
-      max-width: 55%;
-      object-fit: contain;
-      object-position: right center;
-      filter: drop-shadow(0 30px 60px rgba(0,0,0,.55));
-      will-change: transform;
-    }
-    .hero-veil {
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(ellipse at 12% 30%, rgba(226,72,58,.12), transparent 45%),
-        linear-gradient(100deg, #0b0d0c 30%, rgba(11,13,12,.88) 50%, rgba(11,13,12,.32) 76%, rgba(11,13,12,.62) 100%);
-    }
-    .hero-content { position: relative; z-index: 2; padding: 90px 0 110px; max-width: 720px; }
-    .eyebrow {
-      color: var(--gold);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .eyebrow::before { content: ""; width: 34px; height: 2px; background: var(--red); display: inline-block; }
-    h1 {
-      font-size: clamp(44px, 7vw, 92px);
-      line-height: .98;
-      letter-spacing: -.05em;
-      margin: 22px 0 24px;
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-    h1 em { font-style: normal; color: var(--red); }
-    .hero p {
-      color: #d8d4cb;
-      font-size: clamp(16px, 1.9vw, 20px);
-      max-width: 600px;
-      margin: 0 0 30px;
-    }
-    .hero-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 34px; }
-    .chip {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      padding: 9px 15px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.05);
-      color: #e9e4da;
-    }
-    .chip.hot { border-color: rgba(226,72,58,.55); background: rgba(226,72,58,.14); color: #ffd9d4; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 15px 24px;
-      border-radius: 999px;
-      background: var(--red);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 14px;
-      letter-spacing: .03em;
-      transition: transform .2s, background .2s;
-      border: 1px solid transparent;
-    }
-    .btn:hover { transform: translateY(-2px); background: #f05748; }
-    .btn-gold { background: #1e7a3c; color: #ffffff; }
-    .btn-gold:hover { background: #259a4b; }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,.32); margin-left: 10px; }
-    .btn-outline:hover { background: rgba(255,255,255,.09); }
-    .hero-scroll {
-      position: absolute;
-      left: 50%;
-      bottom: 26px;
-      transform: translateX(-50%);
-      z-index: 3;
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: .26em;
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .hero-scroll span { animation: bob 1.8s ease-in-out infinite; color: var(--gold); font-size: 15px; }
-    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
-
-    .ticker {
-      overflow: hidden;
-      background: var(--red-deep);
-      color: #ffe9e5;
-      border-top: 1px solid rgba(255,255,255,.14);
-      border-bottom: 1px solid rgba(255,255,255,.14);
-      padding: 14px 0;
-    }
-    .ticker-track {
-      display: flex;
-      width: max-content;
-      animation: slide 36s linear infinite;
-    }
-    .ticker-track span {
-      white-space: nowrap;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      padding-right: 34px;
-    }
-    .ticker-track i { font-style: normal; opacity: .55; padding-right: 34px; }
-    @keyframes slide { to { transform: translateX(-50%); } }
-
-    .section { padding: 92px 0; position: relative; }
-    .section-kicker {
-      color: var(--red);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .section-kicker::before { content: ""; width: 26px; height: 2px; background: var(--gold); }
-    h2 {
-      font-size: clamp(32px, 5vw, 58px);
-      line-height: 1.03;
-      letter-spacing: -.045em;
-      margin: 14px 0 18px;
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-    .intro { max-width: 780px; color: var(--muted); font-size: 17px; }
-
-    .money-panel {
-      margin-top: 38px;
-      padding: clamp(24px, 4vw, 46px);
-      border: 1px solid rgba(226,72,58,.38);
-      border-radius: 26px;
-      background:
-        radial-gradient(120% 140% at 85% 0%, rgba(226,72,58,.16), transparent 55%),
-        linear-gradient(160deg, #17110e, #100c0a);
-      box-shadow: 0 40px 90px rgba(0,0,0,.45);
-    }
-    .money-label {
-      color: #f2b9b1;
-      text-transform: uppercase;
-      font-size: 11px;
-      letter-spacing: .2em;
-      font-weight: 800;
-    }
-    .money-number {
-      font-size: clamp(52px, 10.5vw, 132px);
-      line-height: 1.02;
-      letter-spacing: -.055em;
-      font-weight: 900;
-      margin: 14px 0 8px;
-      font-variant-numeric: tabular-nums;
-      background: linear-gradient(180deg, #fff3e2, var(--gold) 58%, #9c7448);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .money-number.done { animation: pulse-glow 1.4s ease; }
-    @keyframes pulse-glow {
-      0% { filter: drop-shadow(0 0 0 rgba(226,72,58,0)); }
-      35% { filter: drop-shadow(0 0 34px rgba(226,72,58,.55)); }
-      100% { filter: drop-shadow(0 0 0 rgba(226,72,58,0)); }
-    }
-    .money-caption { color: var(--muted); max-width: 780px; font-size: 15px; }
-    .money-caption strong { color: var(--text); }
-    .money-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 28px;
-    }
-    .money-item {
-      background: rgba(0,0,0,.32);
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      padding: 18px;
-      position: relative;
-    }
-    .money-item span { color: var(--muted); display: block; font-size: 12px; letter-spacing: .04em; }
-    .money-item strong {
-      display: block;
-      margin-top: 6px;
-      font-size: 21px;
-      font-variant-numeric: tabular-nums;
-      color: #ffd9d4;
-      font-weight: 800;
-    }
-    .money-item b {
-      position: absolute;
-      top: 14px; right: 16px;
-      color: var(--red);
-      font-size: 12px;
-      letter-spacing: .12em;
-    }
-    .fine-print {
-      margin-top: 22px;
-      padding: 18px 20px;
-      border-left: 3px solid rgba(213,174,120,.55);
-      background: rgba(213,174,120,.07);
-      border-radius: 0 14px 14px 0;
-      color: #cfc9bd;
-      font-size: 12.5px;
-      line-height: 1.65;
-    }
-    .fine-print strong { color: var(--gold-soft); }
-
-    .question-band {
-      position: relative;
-      padding: 110px 0;
-      overflow: hidden;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .question-band img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 70% 42%;
-      opacity: .34;
-      filter: saturate(.7) contrast(1.05);
-    }
-    .question-band::after {
-      content: "";
-      position: absolute; inset: 0;
-      background: linear-gradient(95deg, rgba(11,13,12,.97) 26%, rgba(11,13,12,.72) 58%, rgba(11,13,12,.9) 100%);
-    }
-    .question-inner { position: relative; z-index: 2; }
-    .question-band h2 {
-      font-size: clamp(36px, 6vw, 74px);
-      max-width: 820px;
-      text-transform: none;
-      letter-spacing: -.05em;
-    }
-    .question-list {
-      list-style: none;
-      margin: 26px 0 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0,1fr));
-      gap: 10px 26px;
-      max-width: 760px;
-    }
-    .question-list li {
-      font-size: 16px;
-      color: #ddd8cd;
-      padding: 12px 0;
-      border-bottom: 1px dashed rgba(255,255,255,.16);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .question-list li::before {
-      content: "";
-      width: 8px; height: 8px;
-      background: var(--red);
-      transform: rotate(45deg);
-      flex: none;
-    }
-    .question-list li b { color: var(--red); font-weight: 800; margin-left: auto; font-size: 13px; letter-spacing: .08em; }
-
-    .pain-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 40px;
-    }
-    .pain-card {
-      background: linear-gradient(170deg, var(--panel2), var(--panel));
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 24px;
-      position: relative;
-      overflow: hidden;
-    }
-    .pain-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 3px;
-      background: linear-gradient(90deg, var(--red), transparent 70%);
-    }
-    .pain-icon {
-      width: 42px; height: 42px;
-      border-radius: 11px;
-      background: rgba(226,72,58,.12);
-      border: 1px solid rgba(226,72,58,.3);
-      display: grid; place-items: center;
-      margin-bottom: 15px;
-      color: var(--red);
-    }
-    .pain-kicker {
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: .2em;
-      color: var(--gold);
-      text-transform: uppercase;
-    }
-    .pain-card h3 { font-size: 19px; margin: 7px 0 9px; letter-spacing: -.02em; line-height: 1.25; }
-    .pain-card p { color: #c0bab0; font-size: 13.5px; margin: 0; }
-    .pain-card p b { color: #f5e2c6; }
-
-    .timeline { margin-top: 46px; position: relative; padding-left: 26px; }
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 6px; top: 6px; bottom: 6px;
-      width: 2px;
-      background: linear-gradient(180deg, var(--red), rgba(226,72,58,.25) 60%, transparent);
-    }
-    .tl-item { position: relative; padding: 0 0 30px 22px; }
-    .tl-item::before {
-      content: "";
-      position: absolute;
-      left: -25px; top: 7px;
-      width: 11px; height: 11px;
-      border-radius: 50%;
-      background: var(--red);
-      box-shadow: 0 0 0 5px rgba(226,72,58,.16);
-    }
-    .tl-date {
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-    .tl-item h3 { font-size: 20px; margin: 6px 0 6px; letter-spacing: -.02em; }
-    .tl-item p { color: var(--muted); margin: 0; max-width: 760px; font-size: 14.5px; }
-    .tl-item p strong { color: var(--text); }
-    .tl-tag {
-      display: inline-block;
-      margin-left: 10px;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: #ffc9c2;
-      border: 1px solid rgba(226,72,58,.45);
-      background: rgba(226,72,58,.12);
-      border-radius: 999px;
-      padding: 3px 10px;
-      vertical-align: 2px;
-    }
-
-    .problems { background: var(--bg2); border-top: 1px solid var(--line); }
-    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 42px; }
-    .card {
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      overflow: hidden;
-      background: var(--panel);
-      display: flex;
-      flex-direction: column;
-    }
-    .photo { height: 240px; position: relative; overflow: hidden; background: #1a1411; }
-    .photo img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      display: block;
-      filter: saturate(.85) contrast(1.04);
-      transition: transform .8s cubic-bezier(.2,.7,.2,1);
-    }
-    .card:hover .photo img { transform: scale(1.06); }
-    .photo::after {
-      content: "";
-      position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(11,13,12,0) 55%, rgba(11,13,12,.85) 100%);
-    }
-    .photo-tag {
-      position: absolute;
-      top: 14px; left: 14px;
-      z-index: 2;
-      background: rgba(11,13,12,.78);
-      border: 1px solid rgba(226,72,58,.5);
-      color: #ffd3cd;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      padding: 6px 11px;
-      border-radius: 999px;
-    }
-    .photo-cost {
-      position: absolute;
-      bottom: 13px; left: 16px;
-      z-index: 2;
-      font-size: 21px;
-      font-weight: 900;
-      letter-spacing: -.02em;
-      font-variant-numeric: tabular-nums;
-      color: #fff;
-      text-shadow: 0 2px 18px rgba(0,0,0,.7);
-    }
-    .photo-cost small {
-      display: block;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--gold-soft);
-    }
-    .card-body { padding: 26px; display: flex; flex-direction: column; flex: 1; }
-    .number { color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .22em; }
-    .card h3 { font-size: 23px; line-height: 1.18; margin: 9px 0 12px; letter-spacing: -.03em; }
-    .card p { color: #bfb9af; margin: 0 0 14px; font-size: 14px; }
-    .card p strong { color: var(--text); }
-    .impact {
-      border-top: 1px solid var(--line);
-      padding-top: 13px;
-      margin-top: auto;
-      color: #f0c8bf;
-      font-size: 13px;
-    }
-    .impact strong { color: var(--red); letter-spacing: .08em; text-transform: uppercase; font-size: 11px; }
-    .solution {
-      display: block;
-      margin-top: 12px;
-      color: #9fd6c3;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-    .card-doc {
-      height: 240px;
-      display: grid;
-      place-items: center;
-      background:
-        repeating-linear-gradient(-45deg, rgba(226,72,58,.10) 0 12px, transparent 12px 24px),
-        linear-gradient(160deg, #24120e, #170d0a);
-      position: relative;
-    }
-    .card-doc .stamp {
-      border: 3px solid rgba(226,72,58,.75);
-      color: #ff9c90;
-      font-weight: 900;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      font-size: 19px;
-      padding: 14px 22px;
-      transform: rotate(-8deg);
-      border-radius: 8px;
-      background: rgba(11,13,12,.5);
-    }
-
-    .ledger {
-      margin-top: 40px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      overflow: hidden;
-    }
-    .ledger-head, .ledger-row {
-      display: grid;
-      grid-template-columns: 1.6fr .9fr 1.1fr;
-      gap: 16px;
-      padding: 15px 22px;
-      align-items: baseline;
-    }
-    .ledger-head {
-      background: rgba(226,72,58,.14);
-      color: #ffc9c2;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-    }
-    .ledger-row {
-      background: var(--panel);
-      border-top: 1px solid var(--line);
-      font-size: 14.5px;
-    }
-    .ledger-row .val {
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: #ffd9d4;
-      font-size: 16px;
-    }
-    .ledger-row .src { color: var(--muted); font-size: 12.5px; }
-    .ledger-row.total {
-      background: linear-gradient(120deg, rgba(226,72,58,.22), rgba(226,72,58,.06));
-      font-weight: 800;
-    }
-    .ledger-row.total .val { color: var(--gold-soft); font-size: 19px; }
-
-    .closing {
-      position: relative;
-      padding: 120px 0;
-      text-align: center;
-      overflow: hidden;
-      border-top: 1px solid var(--line);
-    }
-    .closing::before {
-      content: "";
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(60% 80% at 50% 110%, rgba(226,72,58,.22), transparent 60%),
-        radial-gradient(50% 60% at 50% -10%, rgba(213,174,120,.12), transparent 60%);
-    }
-    .closing .wrap { position: relative; z-index: 2; }
-    .closing h2 {
-      font-size: clamp(38px, 6.5vw, 84px);
-      max-width: 900px;
-      margin: 16px auto 22px;
-      letter-spacing: -.05em;
-    }
-    .closing p { max-width: 680px; margin: 0 auto 12px; color: var(--muted); font-size: 17px; }
-    .closing .verdict {
-      color: var(--gold-soft);
-      font-size: clamp(19px, 2.6vw, 26px);
-      font-weight: 800;
-      margin: 26px auto 34px;
-    }
-    .closing .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-    .closing .actions .btn-outline { margin-left: 0; }
-    .footnote { color: #8e887d; font-size: 12px; margin-top: 18px; }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 34px 0 100px;
-      color: var(--muted);
-      font-size: 12px;
-      background: #090b0a;
-    }
-    footer strong { color: var(--gold-soft); }
-    .floating {
-      position: fixed;
-      z-index: 50;
-      right: 22px; bottom: 22px;
-      box-shadow: 0 14px 36px rgba(0,0,0,.5);
-    }
-    .btn.floating { background: #1e7a3c; color: #ffffff; }
-    .btn.floating:hover { background: #259a4b; }
-
-    .rv { opacity: 0; transform: translateY(28px); transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
-    .rv.on { opacity: 1; transform: none; }
-
-    @media (max-width: 900px) {
-      .money-grid { grid-template-columns: 1fr; }
-      .pain-grid { grid-template-columns: repeat(2, 1fr); }
-      .cards { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 760px) {
-      .wrap { width: min(100% - 30px, var(--max)); }
-      .hero { min-height: 96vh; align-items: flex-end; }
-      .hero-media img {
-        height: 46vh;
-        width: auto;
-        max-width: 80%;
-        top: 6%;
-        right: -8%;
-        transform: none;
-        opacity: .9;
-      }
-      .hero-veil {
-        background: linear-gradient(0deg, #0b0d0c 14%, rgba(11,13,12,.93) 42%, rgba(11,13,12,.35) 78%, rgba(11,13,12,.55) 100%);
-      }
-      .hero-content { padding: 320px 0 96px; }
-      .hero p { font-size: 16px; }
-      .btn-outline { margin: 10px 0 0; }
-      .nav-note { display: none; }
-      .question-list { grid-template-columns: 1fr; }
-      .pain-grid { grid-template-columns: 1fr; }
-      .section { padding: 64px 0; }
-      .question-band { padding: 78px 0; }
-      .ledger-head { display: none; }
-      .ledger-row { grid-template-columns: 1fr; gap: 4px; padding: 16px 18px; }
-      .photo { height: 210px; }
-      .card-doc { height: 210px; }
-      .floating { right: 14px; bottom: 14px; font-size: 12px; padding: 12px 16px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .rv { opacity: 1; transform: none; }
-      
-      /* Libera o letreiro vermelho (ticker) e as setas animadas no celular */
-      .ticker-track { 
-        animation-duration: 36s !important; 
-        animation-iteration-count: infinite !important; 
-      }
-      .hero-scroll span {
-        animation-duration: 1.8s !important;
-        animation-iteration-count: infinite !important;
-      }
-    }
-  </style>
+/* ---------- Compartilhar com um vizinho (v3.1) ---------- */
+.compartilhar{margin:34px 0 10px;padding:34px 28px;border:1px solid rgba(240,179,94,.35);border-radius:var(--radius);background:linear-gradient(140deg,rgba(240,179,94,.12),rgba(226,112,58,.06) 55%,rgba(255,255,255,.02));text-align:center;box-shadow:var(--shadow)}
+.compartilhar h2{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.15}
+.compartilhar p{color:var(--muted);max-width:40em;margin:12px auto 0}
+.share-acoes{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:24px}
+.share-btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid transparent;font:inherit;font-weight:800;font-size:.98rem;cursor:pointer;text-decoration:none;transition:transform .3s,box-shadow .3s,background .3s}
+.share-btn svg{width:20px;height:20px;flex:none}
+.share-btn:hover{transform:translateY(-3px)}
+.share-btn:focus-visible,.share-flutuante:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.share-wa{background:#1faa55;color:#fff;box-shadow:0 14px 32px rgba(31,170,85,.35)}
+.share-wa:hover{background:#23bd60}
+.share-nativo{background:linear-gradient(120deg,var(--amber),var(--ember));color:#1a1409;box-shadow:0 14px 32px rgba(226,112,58,.35)}
+.share-copiar{background:rgba(255,255,255,.05);color:var(--txt);border-color:var(--line)}
+.share-copiar:hover{border-color:var(--amber)}
+.share-flutuante{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:75;display:inline-flex;align-items:center;gap:9px;min-height:52px;padding:13px 20px;border-radius:999px;border:1px solid rgba(240,179,94,.5);background:linear-gradient(120deg,var(--amber),var(--ember));color:#1a1409;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;box-shadow:0 18px 42px rgba(0,0,0,.5);animation:share-entrar .8s .9s cubic-bezier(.16,.8,.24,1) both,share-pulsar 3.2s 2.2s ease-in-out infinite}
+.share-flutuante svg{width:21px;height:21px;flex:none}
+.share-flutuante:hover{transform:translateY(-3px) scale(1.02)}
+@keyframes share-entrar{from{opacity:0;transform:translateY(28px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes share-pulsar{0%,100%{box-shadow:0 18px 42px rgba(0,0,0,.5),0 0 0 0 rgba(240,179,94,.45)}50%{box-shadow:0 18px 42px rgba(0,0,0,.5),0 0 0 12px rgba(240,179,94,0)}}
+.share-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);z-index:76;background:#f4f1e6;color:#1a1409;font-weight:800;padding:12px 22px;border-radius:999px;box-shadow:0 18px 42px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
+.share-toast.mostrar{opacity:1;transform:translate(-50%,0)}
+@media(max-width:560px){.compartilhar{padding:28px 18px}.share-btn{flex:1 1 100%;justify-content:center}.share-flutuante{right:12px;padding:13px 16px;font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html.js .reveal,html.js .anim,html.js h1 .w{opacity:1;transform:none;filter:none}
+  .ticker .trilho{animation:none;flex-wrap:wrap;width:auto}
+}
+</style>
 </head>
 <body>
-  <div class="progress" id="progress"></div>
+<div id="progresso" aria-hidden="true"></div>
+<nav aria-label="Páginas da campanha"><div class="wrap">
+  <span class="brand"><i aria-hidden="true"></i>Jardim Paradiso Antúrio</span>
+  <a class="pill" href="index.html" aria-current="page">Os problemas</a>
+  <a class="pill" href="propostas.html">As propostas</a>
+  <a class="pill" href="comprovacao.html">Comprovação de capacidade</a>
+</div></nav>
 
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="#inicio" aria-label="Jardim Paradiso Antúrio - início">
-        <span class="brand-mark" aria-hidden="true">
-          <img src="assets/Flor.png" alt="">
-        </span>
-        <div>
-          <strong>JARDIM PARADISO ANTÚRIO</strong>
-          <span>DIAGNÓSTICO · 4 ANOS DE MANDATO</span>
-        </div>
-      </a>
-      <div class="nav-note">Oposição não é inimizade é Democracia.</div>
+<header class="hero">
+  <canvas id="petalas" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker anim" style="--d:.05s">Os problemas · com documento</p>
+      <h1><span class="w" style="--i:0">Quanto</span> <span class="w" style="--i:1">mais</span> <span class="w" style="--i:2">você</span> <span class="w" style="--i:3">está</span> <span class="w hl" style="--i:4">disposto</span> <span class="w hl" style="--i:5">a</span> <span class="w hl" style="--i:6">perder?</span></h1>
+      <p class="lead anim" style="--d:.75s">Desde 2023: obras pagas e não concluídas, muro provisório, piscina infantil interditada por <strong>403 dias</strong>. Nada aqui é boato de grupo de mensagens — cada fato foi registrado em ata de assembleia ou comunicado oficial do condomínio, e a fonte está citada em cada item, para qualquer morador conferir.</p>
+      <div class="method anim" style="--d:.95s"><strong>Como esta página foi construída:</strong> só fatos que constam de atas e comunicados oficiais. Quando houver avaliação minha, ela vem marcada como opinião do candidato, separada do fato.</div>
+      <a class="rolar anim" style="--d:1.1s" href="#numero">Veja os números<span class="seta" aria-hidden="true">↓</span></a>
     </div>
-  </header>
-
-  <main id="inicio">
-    <section class="hero">
-      <div class="hero-media">
-        <img id="heroImg" src="assets/flor-seca-hero.png" alt="Flor de Antúrio seca sobre fundo escuro, símbolo do que é deixado sem cuidado">
-      </div>
-      <div class="hero-veil"></div>
-      <div class="wrap hero-content">
-        <div class="eyebrow">O condomínio está pagando a conta de uma má gestão</div>
-        <h1>Quanto mais você está <em>disposto a perder?</em></h1>
-        <p>Nos últimos 4 anos, os condôminos viram obras pagas pararem, o muro cair, a água sumir, a piscina fechar, um portão de saída parado e o fim do desconto de pontualidade. </p>
-        <div class="hero-chips">
-          <span class="chip hot">R$ 780.791,20 em jogo</span>
-          <span class="chip">7 problemas documentados</span>
-          <span class="chip">403 dias sem piscina infantil</span>
-          <span class="chip">+24h sem água</span>
-        </div>
-        <a class="btn" href="#prejuizo">Veja o tamanho do prejuízo <span aria-hidden="true">↓</span></a>
-        <a class="btn btn-outline" href="#problemas">Conheça os problemas</a>
-      </div>
-      <div class="hero-scroll">Continue rolando <span aria-hidden="true">↓</span></div>
-    </section>
-
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>R$ 780.791,20 em valores envolvidos</span><i>◆</i>
-        <span>Obra de pintura abandonada</span><i>◆</i>
-        <span>Muro caído desde 2024</span><i>◆</i>
-        <span>Golpe na conta bancária</span><i>◆</i>
-        <span>Blocos 1 a 6 sem água</span><i>◆</i>
-        <span>Piscina interdita 403 dias</span><i>◆</i>
-        <span>Lixo fora da lixeira</span><i>◆</i>
-        <span>Desconto de pontualidade retirado</span><i>◆</i>
-        <span>R$ 780.791,20 em valores envolvidos</span><i>◆</i>
-        <span>Obra de pintura abandonada</span><i>◆</i>
-        <span>Muro caído desde 2024</span><i>◆</i>
-        <span>Golpe na conta bancária</span><i>◆</i>
-        <span>Blocos 1 a 6 sem água</span><i>◆</i>
-        <span>Piscina interdita 403 dias</span><i>◆</i>
-        <span>Lixo fora da lixeira</span><i>◆</i>
-        <span>Desconto de pontualidade retirado</span><i>◆</i>
-      </div>
-    </div>
-
-    <section class="section" id="prejuizo">
-      <div class="wrap">
-        <div class="section-kicker rv">O preço da uma gestão ineficiente</div>
-        <h2 class="rv" style="--d:.08s">A perda tem valor.<br>E o valor é este.</h2>
-        <p class="intro rv" style="--d:.16s">Não são estimativas, nem projeções. São números identificados em pagamentos de obras não concluídas e em uma movimentação bancária informada nos documentos do condomínio. Some tudo — e sinta o peso.</p>
-
-        <div class="money-panel rv" style="--d:.22s">
-          <div class="money-label">Valores identificados nos documentos · pagamentos + movimentação informada</div>
-          <div class="money-number" id="counter" aria-live="off">R$ 0,00</div>
-          <div class="money-caption"><strong>R$ 780.791,20</strong> envolvidos nos problemas desta página. Dinheiro que saiu dos cofres do condomínio — ou seja, do seu bolso, do bolso do seu vizinho, do bolso de quem paga tudo em dia.</div>
-          <div class="money-grid">
-            <div class="money-item">
-              <b>01</b>
-              <span>WM Perfurações — entrada identificada</span>
-              <strong>+ R$ 70.000,00</strong>
-            </div>
-            <div class="money-item">
-              <b>02</b>
-              <span>ALPSERV — entrada + 6 parcelas</span>
-              <strong>+ R$ 346.951,20</strong>
-            </div>
-            <div class="money-item">
-              <b>03</b>
-              <span>Movimentação fraudulenta informada</span>
-              <strong>+ R$ 363.840,00</strong>
-            </div>
-          </div>
-          <div class="fine-print">
-            <strong>A letra miúda que ninguém deveria precisar ler:</strong> este total não deve ser interpretado como prejuízo líquido definitivamente apurado. Por enquanto os Valores são pedido em processos judiciais, não há valores já recuperados. A dúvida, aqui, é: se não conseguirmos vencer na justiça. QUEM VAI SE RESPONSABILIZAR PARA NOS DEVOLVER ESSES VALORES?.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="question-band">
-      <img src="images/flor-seca-hero.png" alt="" aria-hidden="true">
-      <div class="wrap question-inner">
-        <div class="section-kicker rv">A pergunta que ninguém quer responder</div>
-        <h2 class="rv" style="--d:.08s">Quanto mais você está disposto a perder?</h2>
-        <ul class="question-list">
-          <li class="rv" style="--d:.12s">O dinheiro da sua taxa condominial <b>MAL GERIDO</b></li>
-          <li class="rv" style="--d:.18s">A segurança do seu lar <b>EM RISCO</b></li>
-          <li class="rv" style="--d:.24s">A água da sua torneira <b>JÁ FALTOU</b></li>
-          <li class="rv" style="--d:.30s">O lazer dos seus filhos <b>INTERDITADO</b></li>
-          <li class="rv" style="--d:.36s">A valorização do seu imóvel <b>EM QUEDA</b></li>
-          <li class="rv" style="--d:.42s">A confiança na gestão <b>ABALADA</b></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" id="dor">
-      <div class="wrap">
-        <div class="section-kicker rv">A dor que você ainda não sente</div>
-        <h2 class="rv" style="--d:.08s">O estrago não está só onde dói.<br>Está onde você ainda não olhou.</h2>
-        <p class="intro rv" style="--d:.16s">O prejuízo de um condomínio não aparece de uma vez. Ele se espalha em silêncio: na manutenção que não acontece, na reserva que some, no problema que vira “normal”. Veja onde cada perda vai parar.</p>
-
-        <div class="pain-grid">
-          <div class="pain-card rv">
-            <div class="pain-icon" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M7 7h7a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-            </div>
-            <div class="pain-kicker">No bolso</div>
-            <h3>Cada perda lá dentro é um reajuste aqui fora</h3>
-            <p>R$ 780.791,20 não saem do nada. Eles saem da conta que você contribui todo mês. <b>Quem paga em dia financiou o prejuízo</b> — e ainda teve o desconto de pontualidade retirado.</p>
-          </div>
-          <div class="pain-card rv" style="--d:.08s">
-            <div class="pain-icon" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="pain-kicker">Na segurança</div>
-            <h3>Um muro caído que virou paisagem</h3>
-            <p>Desde <b>17/02/2024</b>, zincos no lugar do muro. Um ação Provisória que virou permanente há mais de dois anos — com processo parado aguardando citação.</p>
-          </div>
-          <div class="pain-card rv" style="--d:.16s">
-            <div class="pain-icon" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 3s6 6.5 6 10a6 6 0 1 1-12 0c0-3.5 6-10 6-10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 14a3 3 0 0 0 3 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-            </div>
-            <div class="pain-kicker">Na rotina</div>
-            <h3>24 horas em que a torneira não resolveu nada</h3>
-            <p>Em <b>02/08/2026</b>, O condomínio ficou sem água, os blocos 1 a 6 ficaram sem abastecimento por mais de 24H — Não tinha bomba reserva.</p>
-          </div>
-          <div class="pain-card rv" style="--d:.24s">
-            <div class="pain-icon" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-            </div>
-            <div class="pain-kicker">Na infância</div>
-            <h3>403 dias. Sem piscina infantil.</h3>
-            <p>A piscina infantil ficou interdita de <b>25/04/2025 a 02/06/2026</b>. E em <b>19/08/2026</b>, o Comunicado 102 avisou: interdita de novo, sem data para voltar.</p>
-          </div>
-          <div class="pain-card rv" style="--d:.32s">
-            <div class="pain-icon" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 10h18M7 15h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 22l-2-3M12 22l2-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-            </div>
-            <div class="pain-kicker">Na confiança</div>
-            <h3>Um dia. R$ 363.840,00 em movimentação.</h3>
-            <p>Em <b>01/06/2026</b>, a conta do condomínio foi alvo de movimentação fraudulenta informada em reunião informal. Restituição informada: R$ 10.016,78. custa do processo. Mais de R$ 12.000,00?</p>
-          </div>
-          <div class="pain-card rv" style="--d:.40s">
-            <div class="pain-icon" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 20V8l8-4 8 4v12" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 20v-6h6v6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M2 20h20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-            </div>
-            <div class="pain-kicker">No dia a dia</div>
-            <h3>O “normal” que não deveria ser normal</h3>
-            <p>Lixo que antes ficava dentro da lixeira, vai ficando fora. Aparência, higiene e convivência em queda — porque quando ninguém cuida do grande, o pequeno também se perde.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="cronologia" style="background: var(--bg2); border-top: 1px solid var(--line);">
-      <div class="wrap">
-        <div class="section-kicker rv">Cronologia do descaso</div>
-        <h2 class="rv" style="--d:.08s">Quatro anos.<br>Uma linha do tempo que não é acaso, é consequência.</h2>
-        <p class="intro rv" style="--d:.16s">Cada evento abaixo tem data e registro documental oficial do condomínio (Atas de assembleias e de reuniões informais). Leia em ordem — e se pergunte "Por que sempre é o condômino quem paga a conta?.</p>
-
-        <div class="timeline">
-          <div class="tl-item rv">
-            <div class="tl-date">17 de fevereiro de 2024 · AGE</div>
-            <h3>O muro cai <span class="tl-tag">segurança</span></h3>
-            <p>A Assembleia Geral Extraordinária registra a queda do muro e a instalação <strong>provisória</strong> de tapumes e cerca elétrica. O provisório, hoje, tem mais de dois anos.</p>
-          </div>
-          <div class="tl-item rv" style="--d:.06s">
-            <div class="tl-date">27 de fevereiro de 2025</div>
-            <h3>A pintura é abandonada - WM <span class="tl-tag">obras</span></h3>
-            <p>Obra da WM iniciada. Entrada de R$ 70.000,00 paga. Em fev. de 2025 é anunciada irregularidades e a obra para</p>
-          </div>
-          <div class="tl-item rv" style="--d:.12s">
-            <div class="tl-date">25 de abril de 2025</div>
-            <h3>Piscina infantil é interditada <span class="tl-tag">lazer</span></h3>
-            <p>Primeiro comunicado de interdição. O que ninguém sabia: seria o início de <strong>403 dias</strong> sem a piscina.</p>
-          </div>
-          <div class="tl-item rv" style="--d:.18s">
-            <div class="tl-date">Setembro de 2025</div>
-            <h3>A pintura é abandonada, acredite, Novamente! <span class="tl-tag">obras</span></h3>
-            <p>Conforme registro na AGO de 07/02/2026, a ALPSERV <strong>abandona a obra de pintura</strong> — depois de já ter recebido R$ 346.951,20.</p>
-          </div>
-          <div class="tl-item rv" style="--d:.24s">
-            <div class="tl-date">07 de fevereiro de 2026 · AGO</div>
-            <h3>O processo contra a construtora ainda não avança <span class="tl-tag">justiça</span></h3>
-            <p>A ata registra que o processo relativo ao muro <strong>ainda aguarda citação</strong>. Mais de dois anos depois da queda.</p>
-          </div>
-          <div class="tl-item rv" style="--d:.30s">
-            <div class="tl-date">01 de junho de 2026</div>
-            <h3>R$ 363.840,00 movimentados na conta do condomínio <span class="tl-tag">financeiro</span></h3>
-            <p>A reunião informal informa <strong>movimentação fraudulenta</strong> em um único dia. Restituição informada: R$ 10.016,78. Saldo pleiteado: R$ 353.823,22. Mas temos as custas processuais em torno dos R$ 12.000,00. O duro golpe no cond6omino</p>
-          </div>
-          <div class="tl-item rv" style="--d:.36s">
-            <div class="tl-date">02 de junho de 2026</div>
-            <h3>A piscina é liberada — 403 dias depois <span class="tl-tag">lazer</span></h3>
-            <p>A liberação chega mais de um ano após a interdição. Crianças que esperaram o verão inteiro, duas vezes.</p>
-          </div>
-          <div class="tl-item rv" style="--d:.42s">
-            <div class="tl-date">02–03 de agosto de 2026 · Comunicado 90</div>
-            <h3>A água sumiu <span class="tl-tag">serviço essencial</span></h3>
-            <p>Sem bombas reserva. O abastecimento é interrompido por <strong>mais de 24 horas nos blocos de 1 ao 6</strong>; a solução emergencial é a compra de uma bomba provisória.</p>
-          </div>
-          <div class="tl-item rv" style="--d:.48s">
-            <div class="tl-date">19 de agosto de 2026 · Comunicado 102</div>
-            <h3>Piscina infantil interdita. De novo. <span class="tl-tag">sem data</span></h3>
-            <p>Nova interdição por problema na bomba — <strong>sem data de retorno</strong> identificada nos documentos apresentados. O ciclo recomeça.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-   <section class="section problems" id="problemas">
+    <figure class="hero-flor anim" style="--d:.45s" id="florHero">
+      <div class="halo" aria-hidden="true"></div><div class="anel" aria-hidden="true"></div><div class="anel anel2" aria-hidden="true"></div>
+      <img src="assets/flor-seca-hero.png" alt="Flor de antúrio seca sobre fundo escuro, símbolo do que fica sem cuidado">
+      <div class="chip c1"><b>403 dias</b><small>piscina infantil interditada</small></div>
+      <div class="chip c2"><b>R$ 416.951,20</b><small>pagos a obras não concluídas</small></div>
+      <div class="chip c3"><b>Desde dez/2023</b><small>muro em fechamento provisório</small></div>
+    </figure>
+  </div>
+  <div class="ticker" aria-label="Resumo dos fatos documentados"><div class="trilho" id="ticker1"></div></div>
   <div class="wrap">
-    <div class="section-kicker rv">Dos vários,os sete problemas</div>
-    <h2 class="rv" style="--d:.08s">Não são “contratempos”.<br>São feridas abertas.</h2>
-    <p class="intro rv" style="--d:.16s">Sete problemas que atingem o patrimônio, os serviços essenciais, a convivência e o bolso de cada condômino. Cada um com registro — e com um impacto que aparece na sua vida, não só no papel.</p>
-
-    <div class="cards">
-      <article class="card rv">
-        <div class="photo">
-          <img src="assets/foto-pintura.jpg" alt="Fachada de prédio residencial com pintura descascando e obra inacabada">
-          <div class="photo-tag">Problema 01 · obras</div>
-          <div class="photo-cost"><small>pagamentos identificados</small>R$ 416.951,20</div>
-        </div>
-        <div class="card-body">
-          <div class="number">PROBLEMA 01</div>
-          <h3>Pinturas contratadas e não concluídas</h3>
-          <p>A WM Perfurações foi contratada por <strong>R$ 511.680,00</strong> — há registro de R$ 70 mil de entrada e de falhas técnicas apontadas em relatório de engenharia. A ALPSERV foi contratada por <strong>R$ 591.718,20</strong> e recebeu <strong>R$ 346.951,20</strong>, conforme a AGO de 07/02/2026. A mesma ata registra o abandono da obra em setembro de 2025.</p>
-          <div class="impact"><strong>Impacto:</strong> R$ 416.951,20 pagos, serviços não concluídos e desvalorização do patrimônio.</div>
-          <div class="solution">Resposta proposta: contratação criteriosa, fiscalização técnica e pagamentos por medição.</div>
-        </div>
-      </article>
-
-      <article class="card rv" style="--d:.08s">
-        <div class="photo">
-          <img src="assets/foto-financeiro.jpg" alt="Cadeado quebrado sobre documentos bancários, alusão à fraude financeira">
-          <div class="photo-tag">Problema 02 · financeiro</div>
-          <div class="photo-cost"><small>movimentação em um único dia</small>R$ 363.840,00</div>
-        </div>
-        <div class="card-body">
-          <div class="number">PROBLEMA 02</div>
-          <h3>Golpe na conta bancária</h3>
-          <p>A reunião informal informa movimentação fraudulenta de <strong>R$ 363.840,00</strong> em 01/06/2026. O documento informa restituição de R$ 10.016,78 e saldo pleiteado de R$ 353.823,22. QUEM VAI PAGAR ESSA CONTA?.</p>
-          <div class="impact"><strong>Impacto:</strong> recursos do condomínio e confiança nos controles financeiros.</div>
-          <div class="solution">Resposta proposta: dupla verificação bancária, credenciais individuais e acompanhamento financeiro.</div>
-        </div>
-      </article>
-
-      <article class="card rv">
-        <div class="photo">
-          <img src="assets/foto-agua.jpg" alt="Torneira seca em sala técnica com bomba d'água danificada ao fundo">
-          <div class="photo-tag">Problema 03 · serviços</div>
-          <div class="photo-cost"><small>sem abastecimento nos blocos 1 a 6</small>+24 horas</div>
-        </div>
-        <div class="card-body">
-          <div class="number">PROBLEMA 03</div>
-          <h3>Interrupção no abastecimento de água</h3>
-          <p>O Comunicado 90, de 03/08/2026, á água foi voltando aos poucos mas os blocos de 1 ao 6 ficam sem água por mais de 24h. DIGNIDADE, era o que restava. Perdemos neste dia.</p>
-          <div class="impact"><strong>Impacto:</strong> um serviço essencial para as famílias foi interrompido.</div>
-          <div class="solution">Resposta proposta: estoque estratégico de peças, bomba reserva, prestador parceiro e manutenção preventiva.</div>
-        </div>
-      </article>
-
-      <article class="card rv" style="--d:.08s">
-        <div class="photo">
-          <img src="assets/foto-muro.jpg" alt="Muro de divisa do condomínio desabado com tapume de compensado e cerca elétrica provisória">
-          <div class="photo-tag">Problema 04 · patrimônio</div>
-          <div class="photo-cost"><small>em solução provisória desde 17/02/2024</small>+2 anos</div>
-        </div>
-        <div class="card-body">
-          <div class="number">PROBLEMA 04</div>
-          <h3>Muro danificado e solução provisória</h3>
-          <p>A AGE de 17/02/2024 registra a queda do muro e a instalação provisória de tapumes e cerca elétrica. A reconstrução não foi aprovada na AGO de 28/03/2024. Na AGO de 07/02/2026, o processo contra a construtora ainda aguardava citação, conforme o levantamento documental apresentado.</p>
-          <div class="impact"><strong>Impacto:</strong> segurança, proteção e conservação do patrimônio.</div>
-          <div class="solution">Resposta proposta: diagnóstico técnico, orçamento, planejamento e fiscalização da recuperação.</div>
-        </div>
-      </article>
-
-      <article class="card rv">
-        <div class="photo">
-          <img src="assets/foto-piscina.jpg" alt="Piscina infantil vazia e interditada em área de lazer do condomínio">
-          <div class="photo-tag">Problema 05 · lazer</div>
-          <div class="photo-cost"><small>primeira interdição: 25/04/2025 → 02/06/2026</small>403 dias</div>
-        </div>
-        <div class="card-body">
-          <div class="number">PROBLEMA 05</div>
-          <h3>Piscina infantil com longos períodos de interdição</h3>
-          <p>O primeiro comunicado de interdição citado é de 25/04/2025. A liberação foi informada em 02/06/2026 — cerca de 403 dias depois. Em 19/08/2026, o Comunicado 102 informou nova interdição por problema na bomba, sem data de retorno identificada nos documentos apresentados.</p>
-          <div class="impact"><strong>Impacto:</strong> perda de acesso a uma área de lazer e convivência das famílias.</div>
-          <div class="solution">Resposta proposta: manutenção preventiva, diagnóstico técnico e planejamento de recuperação.</div>
-        </div>
-      </article>
-
-      <article class="card rv" style="--d:.08s">
-        <div class="photo">
-          <img src="assets/foto-lixo.jpg" alt="Lixo acumulado fora do depósito de lixo em área comum do condomínio">
-          <div class="photo-tag">Problema 06 · convivência</div>
-          <div class="photo-cost"><small>higiene, imagem e convivência</small>Todo dia</div>
-        </div>
-        <div class="card-body">
-          <div class="number">PROBLEMA 06</div>
-          <h3>Lixo descartado fora da lixeira</h3>
-          <p>O lixo exposto, expõem a falta de higiene, a falta de conservação e a desvalorização nosso patrimônio e a degradação da convivência.</p>
-          <div class="impact"><strong>Impacto:</strong> limpeza, saúde ambiental, convivência e imagem do condomínio.</div>
-          <div class="solution">Resposta proposta: rotina de limpeza monitorada, comunicação e participação dos moradores por QR Code.</div>
-        </div>
-      </article>
-
-      <article class="card rv">
-        <div class="card-doc">
-          <div class="stamp">Quem paga em dia, perdeu direito</div>
-        </div>
-        <div class="card-body">
-          <div class="number">PROBLEMA 07</div>
-          <h3>Fim do desconto de pontualidade</h3>
-          <p>Na AGE de 25/04/2026 (Ata nº 12), no Item 4: "Apresentar, deliberar e votar sobre a retirada do desconto de pontualidade das taxas condominiais" o desconto de pontualidade foi perdido. Sem alternativas os condôminos se viram entre o "perder seu direito" ou "Quebrar o condomínio".</p>
-          <div class="impact"><strong>Impacto:</strong> possível aumento do valor efetivamente pago por quem mantém suas obrigações em dia.</div>
-          <div class="solution">Resposta proposta: transparência financeira e revisão da política de cobrança, respeitando a convenção e as deliberações válidas.</div>
-        </div>
-      </article>
+    <div class="stats">
+      <div class="stat reveal" data-r="up"><b data-count="416951.20" data-format="money">R$ 416.951,20</b><span>pagos a duas empresas de pintura cujas obras não foram concluídas</span></div>
+      <div class="stat reveal" data-r="up"><b><span data-count="403">403</span> dias</b><span>de piscina infantil interditada (25/04/2025 a 02/06/2026)</span></div>
+      <div class="stat reveal" data-r="up"><b><span data-count="1002.29" data-format="money">R$ 1.002,29</span></b><span>por apartamento, só nos pagamentos às duas empresas de pintura</span></div>
+      <div class="stat reveal" data-r="up"><b data-count="28" data-format="money">R$ 28,00</b><span>por mês de desconto retirados de quem paga em dia</span></div>
     </div>
   </div>
-</section>
+</header>
 
-    <section class="section" id="extrato">
-      <div class="wrap">
-        <div class="section-kicker rv">O extrato da perda</div>
-        <h2 class="rv" style="--d:.08s">O que já se perdeu —<br>em dinheiro e em tempo.</h2>
-        <p class="intro rv" style="--d:.16s">Prejuízo não é só o que sai do caixa. É o que se perde quando o tempo passa e nada acontece.</p>
-
-        <div class="ledger rv" style="--d:.22s">
-          <div class="ledger-head">
-            <div>O que foi perdido</div>
-            <div>Quanto / quanto tempo</div>
-            <div>Registro</div>
-          </div>
-          <div class="ledger-row">
-            <div>Pagamentos identificados em pinturas não concluídas</div>
-            <div class="val">R$ 416.951,20</div>
-            <div class="src">AGO · 07/02/2026</div>
-          </div>
-          <div class="ledger-row">
-            <div>Movimentação fraudulenta informada na conta</div>
-            <div class="val">R$ 363.840,00</div>
-            <div class="src">Resumo Técnico · 01/06/2026</div>
-          </div>
-          <div class="ledger-row total">
-            <div>Total de valores envolvidos</div>
-            <div class="val">R$ 780.791,20</div>
-            <div class="src">soma dos registros acima</div>
-          </div>
-          <div class="ledger-row">
-            <div>Piscina infantil interdita</div>
-            <div class="val">403 dias</div>
-            <div class="src">25/04/2025 → 02/06/2026</div>
-          </div>
-          <div class="ledger-row">
-            <div>Abastecimento interrompido · blocos 1 a 6</div>
-            <div class="val">+24 horas</div>
-            <div class="src">Comunicado 90 · 03/08/2026</div>
-          </div>
-          <div class="ledger-row">
-            <div>Muro sem reconstrução</div>
-            <div class="val">+2 anos</div>
-            <div class="src">desde 17/02/2024</div>
-          </div>
-          <div class="ledger-row">
-            <div>Desconto de pontualidade</div>
-            <div class="val">retirado</div>
-            <div class="src">deliberação assemblear · a conferir na ata</div>
-          </div>
+<main>
+<section aria-labelledby="numero"><div class="wrap">
+  <h2 id="numero" class="reveal" data-r="left">O número que está <span class="hl">em ata</span></h2>
+  <p class="sub reveal" data-r="left">Duas empresas foram contratadas para a pintura (e serviços ligados a ela). As duas obras pararam sem conclusão. Os pagamentos abaixo constam das atas.</p>
+  <div class="big reveal" data-r="zoom">
+    <p class="rotulo">Pagamentos registrados em ata</p>
+    <div class="valor" data-count="416951.20" data-format="money" data-heavy="1">R$ 416.951,20</div>
+    <p class="desc">pagos a duas empresas de pintura cujas obras não foram concluídas — o equivalente a <strong>R$ 1.002,29 por apartamento</strong> (416 unidades).</p>
+    <div class="graficos">
+      <div class="graf">
+        <h3>Contrato × já pago <small>Quanto do contrato saiu do caixa antes de a obra parar</small></h3>
+        <div class="linha-barra">
+          <div class="cab"><span>WM Perfurações — contrato</span><b>R$ 511.680,00</b></div>
+          <div class="trilho-barra fundo"><i data-w="100"></i></div>
+        </div>
+        <div class="linha-barra">
+          <div class="cab"><span>WM — entrada paga</span><b>R$ 70.000,00</b></div>
+          <div class="trilho-barra"><i data-w="13.7"></i></div>
+          <p class="legenda">Relatório de engenharia apontou falhas de execução; a parcela seguinte foi congelada.</p>
+          <span class="fonte">Fonte: atas de 15/10/2024 e 27/02/2025</span>
+        </div>
+        <div class="linha-barra">
+          <div class="cab"><span>ALPSERV — contrato</span><b>R$ 591.718,20</b></div>
+          <div class="trilho-barra fundo"><i data-w="100"></i></div>
+        </div>
+        <div class="linha-barra">
+          <div class="cab"><span>ALPSERV — pago (entrada + 6 parcelas)</span><b>R$ 346.951,20</b></div>
+          <div class="trilho-barra"><i data-w="58.6"></i></div>
+          <p class="legenda">A empresa abandonou a obra em setembro de 2025.</p>
+          <span class="fonte">Fonte: AGO de 07/02/2026</span>
         </div>
       </div>
-    </section>
-
-    <section class="closing" id="resposta">
-      <div class="wrap">
-        <div class="section-kicker rv" style="justify-content:center">Agora a pergunta volta para você</div>
-        <h2 class="rv" style="--d:.08s">Quanto mais você está disposto a perder?</h2>
-        <p class="rv" style="--d:.16s">Dinheiro, segurança, água, lazer, patrimônio e confiança já entraram na conta. Existe um limite para tudo — e ele começa exatamente quando a comunidade decide que chega.</p>
-        <div class="verdict rv" style="--d:.22s">A resposta mais barata é uma só: “nada mais”.</div>
-        <div class="actions rv" style="--d:.28s">
-          <a class="btn btn-gold" href="propostas.html">Conheça as propostas <span aria-hidden="true">→</span></a>
-          <button class="btn btn-outline" id="shareBtn" type="button">Compartilhe com um vizinho</button>
+      <div class="graf">
+        <h3>O peso do abandono <small>ALPSERV: percentual do contrato pago</small></h3>
+        <div class="donut-wrap">
+          <svg class="donut" viewBox="0 0 120 120" role="img" aria-label="58,6 por cento do contrato da ALPSERV pago antes do abandono">
+            <defs><linearGradient id="gradDonut" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2703a"/><stop offset="1" stop-color="#f0b35e"/></linearGradient></defs>
+            <circle class="fundo-c" cx="60" cy="60" r="54"></circle>
+            <circle class="arco" cx="60" cy="60" r="54" data-donut="58.6"></circle>
+          </svg>
+          <div><div class="donut-num"><span data-count="58.6" data-format="pct">58,6%</span></div>
+          <p class="legenda">do contrato pago antes de a obra ser abandonada — sem medição que protegesse o condomínio.</p></div>
         </div>
-        <p class="footnote">A página de propostas será publicada neste mesmo endereço quando estiver concluída.</p>
+        <div class="ressalva" style="margin-top:18px"><strong>Contexto importante:</strong> são valores <strong>pagos por serviços não concluídos</strong>, registrados em ata. Não são “prejuízo final apurado”: a recuperação depende dos processos judiciais em curso contra as duas empresas, ainda em fase de citação. Se o condomínio recuperar, ótimo — a pergunta é quanto, quando, e a que custo.</div>
+        <span class="fonte">Fonte: AGO de 07/02/2026 e ata de 25/04/2026</span>
       </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <p><strong>Nota de transparência:</strong> esta página reúne informações atribuídas a atas, comunicados, demonstrativos e resumo técnico indicados no levantamento. Os documentos completos devem ser disponibilizados para consulta quando autorizados. Relatos, valores pleiteados, pagamentos identificados e fatos ainda pendentes de esclarecimento são categorias distintas.</p>
-      <p>Material informativo para debate comunitário. Não substitui documentos oficiais, perícias, decisões judiciais ou deliberações assembleares.</p>
-      <p>© Jardim Paradiso Antúrio · Página independente de apresentação de diagnóstico e propostas.</p>
     </div>
-  </footer>
+  </div>
+</div></section>
 
-  <a class="btn floating" href="propostas.html" aria-label="Conheça as propostas">Conheça as propostas <span aria-hidden="true">→</span></a>
+<section aria-labelledby="cronologia"><div class="wrap">
+  <h2 id="cronologia" class="reveal" data-r="left">Cronologia <span class="hl">documentada</span></h2>
+  <p class="sub reveal" data-r="left">Em ordem, com a fonte de cada evento. Confira você mesmo nas atas e comunicados do condomínio.</p>
+  <div class="timeline" id="timeline">
+    <div class="event reveal" data-r="right"><time>29 de dezembro de 2023</time><h3>O muro se rompe</h3><p>O fechamento passa a ser feito com tapumes e cerca elétrica provisórios. Em 17/02/2024, a assembleia não aprova usar a verba do dreno para a reconstrução (19 votos a 7).</p><span class="fonte">Fonte: AGE de 17/02/2024</span></div>
+    <div class="event reveal" data-r="right"><time>Outubro de 2024 – fevereiro de 2025</time><h3>WM Perfurações: entrada paga, falhas apontadas</h3><p>A obra, aprovada em assembleia, recebe entrada de R$ 70.000. Em fevereiro de 2025, a assembleia registra falhas de execução apontadas em relatório de engenharia e a parcela de dezembro congelada.</p><span class="fonte">Fonte: atas de 15/10/2024 e 27/02/2025</span></div>
+    <div class="event reveal" data-r="right"><time>25 de abril de 2025</time><h3>Piscina infantil interditada</h3><p>Começa o período de interdição que duraria mais de um ano.</p><span class="fonte">Fonte: Comunicado 66/2025</span></div>
+    <div class="event reveal" data-r="right"><time>Setembro de 2025</time><h3>ALPSERV abandona a obra</h3><p>Depois de receber R$ 346.951,20, a empresa abandona a obra. Em outubro, a notificação extrajudicial não tem sucesso: a empresa mudou de endereço e não atende as ligações.</p><span class="fonte">Fonte: AGO de 07/02/2026; comunicado de 23/10/2025</span></div>
+    <div class="event reveal" data-r="right"><time>7 de fevereiro de 2026</time><h3>Processos ainda em citação</h3><p>A assembleia registra: processo do muro contra a construtora aguardando citação; a taxa extra da pintura arrecadou R$ 281.100,96 dos R$ 441.692,16 previstos, com déficit de R$ 160.591,20.</p><span class="fonte">Fonte: AGO de 07/02/2026</span></div>
+    <div class="event reveal" data-r="right"><time>25 de abril de 2026</time><h3>Desconto de pontualidade retirado</h3><p>A assembleia aprova, por 30 votos a 15, retirar o desconto de R$ 28,00 de quem paga em dia, vinculado ao contrato da garantidora.</p><span class="fonte">Fonte: AGE de 25/04/2026</span></div>
+    <div class="event reveal" data-r="right"><time>2 de junho de 2026</time><h3>Piscina liberada — 403 dias depois</h3><p>A liberação é oficial, mas incompleta: trecho sem azulejo e período de teste. A piscina funciona por 78 dias.</p><span class="fonte">Fonte: Comunicado 63/2026</span></div>
+    <div class="event reveal" data-r="right"><time>Junho de 2026</time><h3>Lixo em halls e portas</h3><p>A própria administração registra lixo descartado em áreas comuns, na entrada dos halls e na porta de unidades, com risco de vetores.</p><span class="fonte">Fonte: Comunicado 67, de 08/06/2026</span></div>
+    <div class="event reveal" data-r="right"><time>Agosto de 2026</time><h3>Bombas da cisterna danificadas; piscina interditada de novo</h3><p>As duas bombas da cisterna estão danificadas e a solução é uma bomba provisória, com abastecimento em baixa pressão. Dias depois, a piscina infantil volta a ser interditada, sem data de retorno.</p><span class="fonte">Fonte: Comunicado 90, de 03/08/2026; Comunicado 102, de 19/08/2026</span></div>
+  </div>
+</div></section>
 
-  <script>
-    (function () {
-      var target = 780791.20;
-      var counter = document.getElementById('counter');
-      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var format = function (v) {
-        return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-      };
+<section aria-labelledby="problemas"><div class="wrap">
+  <h2 id="problemas" class="reveal" data-r="left">Problema <span class="hl">a problema</span></h2>
+  <p class="sub reveal" data-r="left">O que aconteceu, quando, em qual documento está registrado e qual é a situação. As decisões de assembleia estão incluídas — esconder o que os moradores votaram não ajuda ninguém.</p>
+  <div class="cards">
 
-      function runCounter() {
-        if (reduceMotion) {
-          counter.textContent = format(target);
-          counter.classList.add('done');
-          return;
-        }
-        var duration = 2800;
-        var start = performance.now();
-        function tick(now) {
-          var p = Math.min((now - start) / duration, 1);
-          var eased = 1 - Math.pow(1 - p, 4);
-          counter.textContent = format(target * eased);
-          if (p < 1) {
-            requestAnimationFrame(tick);
-          } else {
-            counter.classList.add('done');
-          }
-        }
-        requestAnimationFrame(tick);
-      }
+    <article class="card tilt reveal" data-r="up">
+      <span class="num" aria-hidden="true">01</span>
+      <figure class="foto">
+        <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h13v5H4z"/><path d="M17 6.5h3v4h-9v3"/><rect x="9" y="13.5" width="4" height="7" rx="1"/></svg></div>
+        <img src="assets/foto-pintura.jpg" alt="Fachada de prédio residencial com pintura descascando e obra inacabada" loading="lazy">
+        <figcaption>Foto ilustrativa do tema. Os fatos abaixo vêm das atas citadas.</figcaption>
+      </figure>
+      <div class="body">
+        <p class="tag">Problema 01 · Obras</p>
+        <h3>Duas empresas de pintura, duas obras não concluídas</h3>
+        <p>A <strong>WM Perfurações</strong> foi escolhida pelos moradores em assembleia (39 votos), com orçamento total de R$ 511.680,00 incluindo margem de segurança. A entrada de <strong>R$ 70.000,00</strong> foi paga; um relatório de engenharia apontou falhas de execução e a parcela de dezembro foi congelada. A obra não foi concluída e há processo judicial em fase de citação.</p>
+        <p>A <strong>ALPSERV</strong> foi aprovada por unanimidade para cisterna, dreno e pintura, por R$ 591.718,20. Recebeu <strong>R$ 346.951,20</strong> — 58,6% do contrato — e <strong>abandonou a obra em setembro de 2025</strong>. A notificação extrajudicial não a localizou. Também há processo em fase de citação.</p>
+        <p>E a taxa extra criada para a pintura arrecadou R$ 281.100,96 dos R$ 441.692,16 previstos: <strong>déficit de R$ 160.591,20</strong>, coberto com valores de acordos registrados em ata.</p>
+        <span class="fonte">Fonte: atas de 15/10/2024, 27/02/2025 e 07/02/2026; comunicado de 23/10/2025</span>
+        <div class="opiniao"><span class="rotulo">Minha avaliação</span><p>Os moradores aprovaram as contratações — isso é fato e está em ata. O que falhou foi a condução: pagar 58,6% de um contrato antes de a obra andar, sem medição que protegesse o condomínio. É esse método que precisa mudar.</p></div>
+        <p class="pergunta">Quem acompanha, mês a mês, quanto já foi pago contra quanto já foi executado?</p>
+      </div>
+    </article>
 
-      var counterStarted = false;
-      if ('IntersectionObserver' in window) {
-        var counterObserver = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting && !counterStarted) {
-              counterStarted = true;
-              runCounter();
-              counterObserver.disconnect();
-            }
-          });
-        }, { threshold: 0.4 });
-        counterObserver.observe(counter);
+    <article class="card tilt reveal" data-r="up">
+      <span class="num" aria-hidden="true">02</span>
+      <figure class="foto">
+        <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21V9l6-4v16"/><path d="M9 21V5l6 4v12"/><path d="M15 21v-8l6-3v11"/><path d="M3 21h18"/></svg></div>
+        <img src="assets/foto-muro.jpg" alt="Muro de divisa danificado com fechamento provisório" loading="lazy">
+        <figcaption>Foto ilustrativa do tema. Os fatos abaixo vêm das atas citadas.</figcaption>
+      </figure>
+      <div class="body">
+        <p class="tag">Problema 02 · Patrimônio e segurança</p>
+        <h3>Muro provisório há <span class="destaque" data-muro-dias>mais de 2 anos</span></h3>
+        <p>O muro se rompeu em <strong>29/12/2023</strong> e, desde então, o fechamento é feito com <strong>tapumes e cerca elétrica provisórios</strong>. Em 17/02/2024, a assembleia não aprovou usar a verba do dreno para reconstruir (19×7). Há processo contra a construtora, com perícia judicial determinada em 2025 — e, em fevereiro de 2026, ele <strong>ainda aguardava citação</strong>.</p>
+        <span class="fonte">Fonte: AGE de 17/02/2024; atas de 27/02/2025 e 07/02/2026</span>
+        <p class="pergunta">Qual é o prazo, hoje, para o muro deixar de ser provisório — e quem cobra esse prazo?</p>
+      </div>
+    </article>
 
-        var revealObserver = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('on');
-              revealObserver.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-        document.querySelectorAll('.rv').forEach(function (el) { revealObserver.observe(el); });
-      } else {
-        runCounter();
-        document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('on'); });
-      }
+    <article class="card tilt reveal" data-r="up">
+      <span class="num" aria-hidden="true">03</span>
+      <figure class="foto">
+        <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 17c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.6 5-.6"/><path d="M2 21c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.6 5-.6"/><path d="M7 15V5a2 2 0 0 1 4 0"/><path d="M13 15V5a2 2 0 0 1 4 0"/><path d="M7 10h10"/></svg></div>
+        <img src="assets/foto-piscina.jpg" alt="Piscina infantil vazia e interditada em área de lazer" loading="lazy">
+        <figcaption>Foto ilustrativa do tema. Os fatos abaixo vêm dos comunicados citados.</figcaption>
+      </figure>
+      <div class="body">
+        <p class="tag">Problema 03 · Lazer</p>
+        <h3><span class="destaque"><span data-count="403">403</span> dias</span> sem piscina infantil</h3>
+        <p>Interditada em <strong>25/04/2025</strong>, a piscina infantil só foi liberada oficialmente em <strong>02/06/2026</strong> — e de forma incompleta, com trecho sem azulejo e período de teste. Funcionou por <strong>78 dias</strong>: em <strong>19/08/2026</strong>, novo comunicado informou nova interdição, por queima da bomba, <strong>sem data de retorno</strong>.</p>
+        <div class="segmentos" role="img" aria-label="403 dias interditada, 78 dias funcionando, nova interdição sem data de retorno">
+          <div class="seg-inter" data-seg="72">403 dias interditada</div>
+          <div class="seg-ok" data-seg="14">78 dias</div>
+          <div class="seg-nova">de novo, sem prazo</div>
+        </div>
+        <p class="legenda">A proporção do tempo: interdição, funcionamento incompleto e nova interdição.</p>
+        <span class="fonte">Fonte: Comunicados 66/2025, 63/2026 e 102/2026</span>
+        <p class="pergunta">Uma área de lazer das crianças pode ficar mais de um ano interditada, voltar incompleta e fechar de novo sem prazo?</p>
+      </div>
+    </article>
 
-      var progress = document.getElementById('progress');
-      var heroImg = document.getElementById('heroImg');
-      var ticking = false;
-      function onScroll() {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(function () {
-          var doc = document.documentElement;
-          var max = doc.scrollHeight - window.innerHeight;
-          progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
-          if (heroImg && !reduceMotion && window.scrollY < window.innerHeight * 1.2) {
-            heroImg.style.transform = 'translateY(' + (window.scrollY * 0.14) + 'px)';
-          }
-          ticking = false;
-        });
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
+    <article class="card tilt reveal" data-r="up">
+      <span class="num" aria-hidden="true">04</span>
+      <figure class="foto">
+        <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5c3.2 4 6 7.4 6 10.6a6 6 0 1 1-12 0C6 10.9 8.8 7.5 12 3.5z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.4 2.8"/></svg></div>
+        <img src="assets/foto-agua.jpg" alt="Torneira seca e bomba d'água danificada" loading="lazy">
+        <figcaption>Foto ilustrativa do tema. Os fatos abaixo vêm do comunicado citado.</figcaption>
+      </figure>
+      <div class="body">
+        <p class="tag">Problema 04 · Serviço essencial</p>
+        <h3>As duas bombas da cisterna danificadas</h3>
+        <p>Em agosto de 2026, o comunicado oficial informou que <strong>as duas bombas da cisterna estavam danificadas</strong>. A solução emergencial foi a compra de uma bomba provisória, e o abastecimento voltou com <strong>baixa pressão</strong>. O mesmo comunicado registra uma bomba caída no interior do poço há anos.</p>
+        <span class="fonte">Fonte: Comunicado 90, de 03/08/2026</span>
+        <p class="pergunta">Água é serviço essencial: onde está o plano de prevenção para a próxima falha não virar emergência?</p>
+      </div>
+    </article>
 
-      var shareBtn = document.getElementById('shareBtn');
-      if (shareBtn) {
-        shareBtn.addEventListener('click', function () {
-          var data = {
-            title: 'Quanto mais você está disposto a perder?',
-            text: 'Veja o diagnóstico de 4 anos do Condomínio Jardim Paradiso Antúrio.',
-            url: window.location.href
-          };
-          if (navigator.share) {
-            navigator.share(data).catch(function () {});
-          } else if (navigator.clipboard) {
-            navigator.clipboard.writeText(window.location.href).then(function () {
-              shareBtn.textContent = 'Link copiado!';
-              setTimeout(function () { shareBtn.textContent = 'Compartilhe com um vizinho'; }, 2200);
-            });
-          }
-        });
-      }
-    })();
-  </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64d53869f3be2b5',t:'MTc5NjQxMzY4MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64d53869f3be2b5',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+    <article class="card tilt reveal" data-r="up">
+      <span class="num" aria-hidden="true">05</span>
+      <div class="body">
+        <p class="tag">Problema 05 · Quem paga em dia</p>
+        <h3>Desconto de pontualidade retirado</h3>
+        <p>Em 25/04/2026, a assembleia aprovou por <strong>30 votos a 15</strong> retirar o desconto de <strong>R$ 28,00</strong> de quem paga a taxa em dia, vinculado ao contrato da garantidora por 12 meses, com reavaliação prevista. Quem pagava em dia passou a pagar R$ 28,00 a mais por mês — <strong>R$ 336,00 a mais por ano</strong>. Na assembleia, eu me posicionei contra a retirada — consta em ata.</p>
+        <div class="voto"><span>Retirar o desconto</span><div class="trilho-barra"><i data-w="100"></i></div><b>30</b></div>
+        <div class="voto"><span>Manter o desconto</span><div class="trilho-barra fundo"><i data-w="50"></i></div><b>15</b></div>
+        <p>Depois, a manutenção da garantidora foi decidida por comunicado, sem a reunião que havia sido prometida aos moradores.</p>
+        <span class="fonte">Fonte: AGE de 25/04/2026; Comunicado 100/2026</span>
+        <p class="pergunta">Quem paga em dia deve ser o primeiro a perder? E decisão dessa importância pode ser tomada sem a reunião prometida?</p>
+      </div>
+    </article>
+
+    <article class="card tilt reveal" data-r="up">
+      <span class="num" aria-hidden="true">06</span>
+      <figure class="foto">
+        <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M6 7l1.2 13h9.6L18 7"/><path d="M9 7V4h6v3"/><path d="M10 11v6M14 11v6"/></svg></div>
+        <img src="assets/foto-lixo.jpg" alt="Lixo acumulado fora do depósito em área comum" loading="lazy">
+        <figcaption>Foto ilustrativa do tema. O fato abaixo vem do comunicado citado.</figcaption>
+      </figure>
+      <div class="body">
+        <p class="tag">Problema 06 · Convivência</p>
+        <h3>Lixo em halls e portas de unidades</h3>
+        <p>Em junho de 2026, a própria administração registrou, em comunicado oficial, lixo descartado em áreas comuns, na entrada dos halls e na porta de unidades, com risco de vetores. O comunicado atribui o problema ao descarte de moradores e prevê advertências.</p>
+        <span class="fonte">Fonte: Comunicado 67, de 08/06/2026</span>
+        <div class="opiniao"><span class="rotulo">Minha avaliação</span><p>Advertir morador é parte da solução, mas não é a solução inteira: coleta, fiscalização e rotina de limpeza precisam funcionar todos os dias, não só quando o problema aparece em comunicado.</p></div>
+      </div>
+    </article>
+
+  </div>
+</div></section>
+
+<div class="ticker rev" aria-hidden="true"><div class="trilho" id="ticker2"></div></div>
+
+<div class="wrap">
+  <div class="fecho reveal" data-r="zoom">
+    <h2>Quanto mais você está <span style="color:var(--amber)">disposto a perder?</span></h2>
+    <p style="margin:14px auto 10px"><strong style="color:var(--txt)">Confira os documentos. Depois compare as propostas.</strong></p>
+    <p>Esta página não pede que você acredite em mim: pede que você confira as atas e os comunicados citados. Se os fatos estão certos, a pergunta seguinte é simples — o que será feito, com que método e com que prestação de contas?</p>
+    <div class="cta">
+      <a class="btn magnet" href="propostas.html">Ver as propostas →</a>
+      <a class="btn ghost magnet" href="comprovacao.html">Comprovação de capacidade</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="compartilhar reveal" data-r="zoom" id="compartilhar" aria-labelledby="compartilhar-titulo">
+    <h2 id="compartilhar-titulo">Um vizinho informado decide melhor.</h2>
+    <p>Se os fatos desta página fizeram sentido para você, manda para um vizinho. Cada item cita a ata ou o comunicado de onde veio — ele pode conferir por conta própria.</p>
+    <div class="share-acoes">
+      <button type="button" class="share-btn share-nativo" hidden aria-label="Compartilhar esta página usando o compartilhamento do celular"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartilhar</span></button>
+      <a class="share-btn share-wa" href="https://wa.me/?text=Vizinho%2C%20d%C3%A1%20uma%20olhada%20nisto%3A%20os%20problemas%20do%20Ant%C3%BArio%20reunidos%20a%20partir%20das%20atas%20e%20comunicados%20oficiais%2C%20cada%20fato%20com%20a%20fonte%20citada.%20Quanto%20mais%20voc%C3%AA%20est%C3%A1%20disposto%20a%20perder%3F%0Ahttps%3A//mpsmdem-estrela.github.io/Condominioanturio/" target="_blank" rel="noopener" aria-label="Enviar esta página para um vizinho pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2m0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28"/></svg><span>Enviar no WhatsApp</span></a>
+      <button type="button" class="share-btn share-copiar" aria-label="Copiar o link desta página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Copiar link</span></button>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <p><strong>Nota de método:</strong> página construída a partir de atas de assembleia e comunicados oficiais do Condomínio Jardim Paradiso Antúrio. Cada fato cita sua fonte. Avaliações do candidato vêm marcadas como opinião, separadas dos fatos. Valores pagos por serviços não concluídos não são apresentados como prejuízo final: a recuperação depende dos processos judiciais em curso.</p>
+  <p>Material de campanha de <strong>Michell Patrick</strong>, morador e ex-síndico do condomínio, candidato a síndico na eleição prevista para março/abril de 2027. Atualizado em dezembro de 2026.</p>
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+var reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ticker com fatos confirmados */
+var fatos=['<b>R$ 416.951,20</b> pagos a pinturas não concluídas','<b>403 dias</b> de piscina infantil interditada','Muro provisório desde <b>dezembro de 2023</b>','ALPSERV: <b>58,6%</b> do contrato pago e obra abandonada','Desconto de <b>R$ 28,00</b> retirado de quem paga em dia','As <b>duas bombas</b> da cisterna danificadas','Piscina liberada incompleta, funcionou <b>78 dias</b> e fechou de novo','Cada fato com <b>ata ou comunicado citado</b>'];
+var html=fatos.map(function(f){return '<span>'+f+'</span><span class="sep" aria-hidden="true">✦</span>'}).join('');
+['ticker1','ticker2'].forEach(function(id){var t=document.getElementById(id);if(t)t.innerHTML=html+html;});
+/* dias do muro provisório, calculados até hoje */
+var muro=document.querySelector('[data-muro-dias]');
+if(muro){var dias=Math.floor((Date.now()-new Date(2023,11,29).getTime())/86400000);
+  muro.innerHTML='<span data-count="'+dias+'">'+dias.toLocaleString('pt-BR')+'</span> dias';}
+/* progresso + parallax + timeline */
+var prog=document.getElementById('progresso'),flor=document.getElementById('florHero'),tl=document.getElementById('timeline'),tick=false;
+function aoRolar(){
+  var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  if(prog)prog.style.width=(max>0?h.scrollTop/max*100:0)+'%';
+  if(flor&&!reduz)flor.style.transform='translateY('+Math.min(scrollY*.09,70)+'px)';
+  if(tl){var r=tl.getBoundingClientRect();var p=Math.max(0,Math.min(100,(innerHeight*.78-r.top)/Math.max(r.height,1)*100));tl.style.setProperty('--fill',p+'%');}
+  tick=false;
+}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(aoRolar)}},{passive:true});
+addEventListener('resize',aoRolar);aoRolar();
+/* brilho que segue o cursor nos stats */
+document.querySelectorAll('.stat').forEach(function(s){
+  s.addEventListener('pointermove',function(e){var r=s.getBoundingClientRect();
+    s.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    s.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');});
+});
+/* tilt 3D leve nos cartões */
+if(!reduz&&matchMedia('(hover:hover)').matches){
+  document.querySelectorAll('.tilt').forEach(function(c){
+    c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      c.style.transform='perspective(1100px) rotateX('+(-y*3.2)+'deg) rotateY('+(x*3.2)+'deg) translateY(-4px)';});
+    c.addEventListener('pointerleave',function(){c.style.transform='';});
+  });
+  document.querySelectorAll('.magnet').forEach(function(b){
+    b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();
+      b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.14)+'px,'+((e.clientY-r.top-r.height/2)*.22-3)+'px)';});
+    b.addEventListener('pointerleave',function(){b.style.transform='';});
+  });
+}
+/* contadores pesados */
+function fmt(v,t){
+  if(t==='money')return 'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  if(t==='pct')return v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+  return Math.round(v).toLocaleString('pt-BR');
+}
+function contar(el){
+  var alvo=parseFloat(el.dataset.count),tipo=el.dataset.format||'int';
+  var pre=el.dataset.prefix||'',suf=el.dataset.suffix||'';
+  if(reduz){el.textContent=pre+fmt(alvo,tipo)+suf;return;}
+  var dur=el.dataset.heavy?2600:1900,ini=null;
+  function passo(ts){if(!ini)ini=ts;var p=Math.min((ts-ini)/dur,1);
+    var e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+    el.textContent=pre+fmt(alvo*e,tipo)+suf;
+    if(p<1)requestAnimationFrame(passo);else el.classList.add('pousou');}
+  requestAnimationFrame(passo);
+}
+function ativar(el){
+  if(el.classList.contains('reveal'))el.classList.add('visible');
+  if(el.dataset&&el.dataset.count!==undefined)contar(el);
+  if(el.dataset&&el.dataset.w!==undefined)el.style.width=el.dataset.w+'%';
+  if(el.dataset&&el.dataset.seg!==undefined)el.style.width=el.dataset.seg+'%';
+  if(el.dataset&&el.dataset.donut!==undefined){
+    var c=339.3;el.style.strokeDashoffset=c*(1-parseFloat(el.dataset.donut)/100);}
+}
+var alvos=document.querySelectorAll('.reveal,[data-count],[data-w],[data-seg],[data-donut]');
+/* stagger */
+document.querySelectorAll('.stats,.cards').forEach(function(g){
+  Array.prototype.forEach.call(g.children,function(c,i){c.style.setProperty('--d',(i%4)*.1+'s')});});
+if(!('IntersectionObserver'in window)||reduz){alvos.forEach(ativar);}
+else{
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(en.isIntersecting){ativar(en.target);io.unobserve(en.target);}});},{threshold:.16});
+  alvos.forEach(function(e){io.observe(e)});
+}
+/* pétalas caindo no hero (canvas, pausa fora da tela) */
+var cv=document.getElementById('petalas');
+if(cv&&!reduz){
+  var ctx=cv.getContext('2d'),W,H,petalas=[],rodando=true,visivel=true;
+  function dimensionar(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;}
+  dimensionar();addEventListener('resize',dimensionar);
+  var cores=['rgba(240,179,94,','rgba(226,112,58,','rgba(217,79,61,','rgba(168,198,134,'];
+  for(var i=0;i<34;i++)petalas.push({x:Math.random(),y:Math.random(),r:2.5+Math.random()*5.5,
+    vy:.25+Math.random()*.55,vx:-.18+Math.random()*.36,rot:Math.random()*6.28,vr:-.02+Math.random()*.04,
+    cor:cores[i%4],a:.28+Math.random()*.45,fase:Math.random()*6.28});
+  new IntersectionObserver(function(es){visivel=es[0].isIntersecting;},{threshold:0}).observe(cv);
+  (function desenhar(t){
+    requestAnimationFrame(desenhar);
+    if(!visivel||document.hidden)return;
+    ctx.clearRect(0,0,W,H);
+    petalas.forEach(function(p){
+      p.y+=p.vy/H*2.2;p.x+=(p.vx+Math.sin(t/1400+p.fase)*.22)/W*2.2;p.rot+=p.vr;
+      if(p.y>1.04){p.y=-.04;p.x=Math.random();}
+      if(p.x>1.04)p.x=-.04;if(p.x<-.04)p.x=1.04;
+      ctx.save();ctx.translate(p.x*W,p.y*H);ctx.rotate(p.rot);
+      ctx.fillStyle=p.cor+p.a+')';
+      ctx.beginPath();ctx.ellipse(0,0,p.r,p.r*.52,0,0,6.29);ctx.fill();ctx.restore();
+    });
+  })(0);
+}
+})();
+</script>
+
+<button type="button" class="share-flutuante" aria-label="Compartilhar esta página com um vizinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartilhar com um vizinho</span></button>
+<div class="share-toast" id="shareToast" role="status" aria-live="polite"></div>
+
+<script>
+/* Compartilhar com um vizinho (v3.1) */
+(function(){
+"use strict";
+var dados={titulo:"Quanto mais você está disposto a perder? | Jardim Paradiso Antúrio",texto:"Vizinho, dá uma olhada nisto: os problemas do Antúrio reunidos a partir das atas e comunicados oficiais, cada fato com a fonte citada. Quanto mais você está disposto a perder?",url:"https://mpsmdem-estrela.github.io/Condominioanturio/"};
+var toast=document.getElementById('shareToast');
+var timer=null;
+function avisar(msg){
+  if(!toast)return;
+  toast.textContent=msg;
+  toast.classList.add('mostrar');
+  clearTimeout(timer);
+  timer=setTimeout(function(){toast.classList.remove('mostrar');},2600);
+}
+function compartilharNativo(){
+  if(!navigator.share)return false;
+  navigator.share({title:dados.titulo,text:dados.texto,url:dados.url}).catch(function(){});
+  return true;
+}
+var btnNativo=document.querySelector('.share-nativo');
+if(btnNativo&&navigator.share){
+  btnNativo.hidden=false;
+  btnNativo.addEventListener('click',compartilharNativo);
+}
+var flutuante=document.querySelector('.share-flutuante');
+if(flutuante){
+  flutuante.addEventListener('click',function(){
+    if(compartilharNativo())return;
+    var bloco=document.getElementById('compartilhar');
+    if(bloco){
+      bloco.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+      var alvo=bloco.querySelector('.share-wa');
+      if(alvo)setTimeout(function(){alvo.focus({preventScroll:true});},650);
+    }
+  });
+}
+function copiarFallback(){
+  var ta=document.createElement('textarea');
+  ta.value=dados.url;
+  ta.setAttribute('readonly','');
+  ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);
+  ta.select();
+  var ok=false;
+  try{ok=document.execCommand('copy');}catch(e){ok=false;}
+  document.body.removeChild(ta);
+  return ok;
+}
+document.querySelectorAll('.share-copiar').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var rotulo=btn.querySelector('span');
+    function sucesso(){
+      avisar('Link copiado');
+      if(rotulo){var antes=rotulo.textContent;rotulo.textContent='Link copiado ✓';
+        setTimeout(function(){rotulo.textContent=antes;},2600);}
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(dados.url).then(sucesso,function(){
+        if(copiarFallback())sucesso();else avisar('Copie o link da barra de endereço');
+      });
+    }else if(copiarFallback()){sucesso();}
+    else{avisar('Copie o link da barra de endereço');}
+  });
+});
+})();
+</script>
 </body>
 </html>
